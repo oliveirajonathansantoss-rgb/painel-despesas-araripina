@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Despesas do Município de Araripina/PE</title>
+<meta name="description" content="Painel independente das despesas do Município de Araripina/PE, lido ao vivo do Portal da Transparência (e-Pública), com atalho para a Assistência Social.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f7f4;--surf:#ffffff;--ink:#13242e;--mut:#5b6b74;--line:#dfe4e2;--acc:#0b6e66;--accInk:#fff;--emp:#2f62c8;--liq:#d98a0b;--pag:#13895e;--dot:#8a96a0;--err:#b3261e;--errBg:#fdecea;--okBg:#e8f5ee;--warnBg:#fff6e0}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1a1f;--surf:#16242b;--ink:#e6eef0;--mut:#9fb0b7;--line:#2a3b43;--acc:#3fb8ac;--accInk:#062421;--emp:#6f9bff;--liq:#f2a93b;--pag:#3cc98f;--dot:#9aa6ad;--err:#ff8a80;--errBg:#3a1f1d;--okBg:#123326;--warnBg:#3a3016}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{line-height:1.15;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--acc);color:var(--accInk);padding:22px 0 18px}
+header.top h1{font-size:clamp(26px,4vw,40px);font-weight:800}
+header.top p{margin:6px 0 0;max-width:70ch}
+header.top .aviso{font-size:14px;opacity:.9}
+.toprow{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+#btnTema{background:transparent;border:1px solid currentColor;border-radius:8px;padding:8px 12px;color:inherit;min-height:44px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <h1>Despesas do Município de Araripina/PE</h1>
+      <button id="btnTema" type="button" title="Trocar entre tema claro e escuro">Tema escuro</button>
+    </div>
+    <p>Quanto o município reservou, empenhou, liquidou e pagou, lido direto do Portal da Transparência.</p>
+    <p class="aviso">Painel independente de controle social, sem vínculo oficial com a Prefeitura. Os dados vêm da API pública do Portal da Transparência (e-Pública). Se houver diferença, vale o portal oficial.</p>
+  </div>
+</header>
+
+<style>
+.passo{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.passo h2{font-size:17px;margin-bottom:10px}
+.passo h2 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accInk);font-size:14px;margin-right:6px}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px}
+.atalhos button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 16px;min-height:48px;font-weight:600}
+.atalhos button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--accInk)}
+.campos{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.campo select,.campo input{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--surf);font-size:16px;color:var(--ink);max-width:100%}
+.btn{min-height:44px;border-radius:8px;padding:8px 16px;border:1px solid var(--line);background:var(--surf);font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.btn:disabled{opacity:.55;cursor:default}
+.marcas{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:15px}
+.marcas label{display:flex;gap:8px;align-items:center;min-height:32px}
+.marcas input{width:20px;height:20px}
+details.mais{margin-top:12px}
+details.mais summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px}
+</style>
+<main class="wrap" id="topo">
+<section class="passo" aria-labelledby="h1p">
+  <h2 id="h1p"><b>1</b>O que você quer ver?</h2>
+  <div class="atalhos" id="atalhos">
+    <button type="button" data-at="mun">Município inteiro</button>
+    <button type="button" data-at="exec">Poder Executivo (sem a Câmara)</button>
+    <button type="button" data-at="as">Assistência Social</button>
+    <button type="button" data-at="saude">Saúde</button>
+    <button type="button" data-at="edu">Educação</button>
+  </div>
+  <p id="atDesc" style="margin:10px 0 0;font-size:14px;color:var(--mut)"></p>
+</section>
+
+<section class="passo" aria-labelledby="h2p">
+  <h2 id="h2p"><b>2</b>Escolha o período e clique em Consultar</h2>
+  <div class="campos">
+    <label class="campo">Ano<select id="fAno"></select></label>
+    <label class="campo">De<select id="fIni"></select></label>
+    <label class="campo">Até<select id="fFim"></select></label>
+    <label class="campo">Órgão (unidade gestora)<select id="fUG"></select></label>
+    <button class="btn pri" id="btnConsultar" type="button">Consultar</button>
+    <button class="btn" id="btnCopiar" type="button" title="Copia o endereço desta visão para enviar a alguém">Copiar link</button>
+  </div>
+  <div class="marcas">
+    <label><input type="checkbox" id="fOcultarPF" checked> Ocultar nomes de pessoas físicas</label>
+    <label><input type="checkbox" id="fIntra" checked> Excluir intraorçamentárias (mod. 91)</label>
+    <label id="lblPf08"><input type="checkbox" id="fPf08" checked> Incluir função 08 da Prefeitura</label>
+  </div>
+  <details class="mais" id="detFiltros">
+    <summary>Mais filtros (não fazem nova consulta)</summary>
+    <div class="campos" style="margin-top:10px">
+      <label class="campo">Função<select id="fFn"><option value="">Todas</option></select></label>
+      <label class="campo">Unidade orçamentária<select id="fUO"><option value="">Todas</option></select></label>
+      <label class="campo">Fonte de recurso<select id="fFo"><option value="">Todas</option></select></label>
+      <label class="campo">Ação<select id="fAc"><option value="">Todas</option></select></label>
+      <button class="btn" id="btnLimpar" type="button">Limpar estes filtros</button>
+    </div>
+  </details>
+</section>
+
+<style>
+#prog{margin-top:16px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+#prog[hidden]{display:none}
+.barra{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.barra i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#progTxt{font-size:15px}
+#progMeta{font-size:13px;color:var(--mut)}
+#falhas{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+#falhas div{background:var(--errBg);color:var(--err);border-radius:8px;padding:6px 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+#falhas button{min-height:36px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;padding:4px 10px}
+.msg{margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--warnBg)}
+.msg[hidden]{display:none}
+</style>
+<section id="prog" hidden aria-live="polite">
+  <div id="progTxt">Carregando…</div>
+  <div class="barra"><i id="progBar"></i></div>
+  <div id="progMeta"></div>
+  <div id="falhas"></div>
+</section>
+<div class="msg" id="msg" hidden></div>
+
+<style>
+.abas{display:flex;gap:4px;margin-top:20px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.abas button{border:0;background:transparent;padding:12px 16px;min-height:48px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px}
+.abas button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.aba[hidden]{display:none}
+</style>
+<nav class="abas" role="tablist" aria-label="Seções">
+  <button role="tab" id="tab-painel" data-tab="painel" aria-selected="true">Painel</button>
+  <button role="tab" id="tab-siconfi" data-tab="siconfi" aria-selected="false">Comparar com o Siconfi</button>
+  <button role="tab" id="tab-tec" data-tab="tec" aria-selected="false">Área técnica</button>
+</nav>
+
+<div class="aba" id="aba-painel">
+<style>
+#visao{margin:18px 0 6px;font-size:15px;color:var(--mut)}
+#visao b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card .t{font-size:14px;color:var(--mut);font-weight:600}
+.card .v{font-size:clamp(19px,2vw,24px);font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .s{font-size:13px;color:var(--mut)}
+.card .d{font-size:13px;font-weight:600}
+.card .d.up{color:var(--pag)}.card .d.dn{color:var(--err)}
+.card.c-emp{border-top:5px solid var(--emp)}.card.c-liq{border-top:5px solid var(--liq)}.card.c-pag{border-top:5px solid var(--pag)}.card.c-dot{border-top:5px solid var(--dot)}.card.c-ap{border-top:5px solid var(--liq)}.card.c-rp{border-top:5px solid var(--dot)}
+.explica{font-size:14px;color:var(--mut);margin:10px 0 0}
+</style>
+<p id="visao"></p>
+<section class="cards" id="cards" aria-label="Totais"></section>
+<p class="explica"><b>Como ler:</b> <b>empenhado</b> é o valor reservado em contratos e compras; <b>liquidado</b> é o que já foi entregue e conferido; <b>pago</b> é o que saiu do caixa (inclui retenções como INSS e ISS). <b>A pagar</b> = liquidado − pago no período.</p>
+
+<style>
+.graficos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px;margin-top:18px}
+.gbox{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px}
+.ghead{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.ghead h2{font-size:17px}
+.ghead button{border:0;background:transparent;color:var(--acc);font-weight:600;min-height:40px;padding:0 4px}
+.gcanvas{position:relative;height:320px;margin-top:8px}
+.gtab{margin-top:10px;max-height:340px;overflow:auto}
+.gtab[hidden]{display:none}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:14px}
+.legenda span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);background:var(--surf);position:sticky;top:0}
+.semchart{font-size:14px;color:var(--mut)}
+</style>
+<div class="legenda" aria-label="Cores dos gráficos">
+  <span style="--c:var(--emp)">Empenhado</span><span style="--c:var(--liq)">Liquidado</span><span style="--c:var(--pag)">Pago</span>
+</div>
+<section class="graficos" id="graficos"></section>
+
+<style>
+.tabela{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:18px}
+.tabela .ghead input{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--surf);width:min(100%,360px);font-size:16px}
+#tEmp th[data-k]{cursor:pointer}
+#tEmp th[data-k]::after{content:" ↕";opacity:.4}
+#tEmp tbody tr{cursor:pointer}
+#tEmp tbody tr:hover{background:var(--bg)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;background:var(--line);margin-left:4px}
+.rodape-t{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mut)}
+@media(max-width:700px){#tEmp{font-size:13px}#tEmp thead{display:none}#tEmp tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}#tEmp td{border:0;padding:2px 0;display:flow-root;padding-left:7.5em;text-align:left}#tEmp td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mut)}}
+</style>
+<section class="tabela" aria-labelledby="hEmp">
+  <div class="ghead">
+    <h2 id="hEmp">Empenhos com movimento no período</h2>
+    <input type="search" id="busca" placeholder="Buscar credor, objeto ou nº do empenho" aria-label="Buscar empenho">
+  </div>
+  <p style="font-size:13px;color:var(--mut);margin:6px 0">Clique numa linha para ver todos os movimentos do empenho. <span class="tag">RP</span> = empenho de ano anterior (restos a pagar).</p>
+  <div class="scroll">
+    <table id="tEmp">
+      <thead><tr>
+        <th data-k="num">Empenho</th><th data-k="emi">Emissão</th><th data-k="ugS">Órgão</th><th data-k="cred">Credor</th><th>Objeto</th><th data-k="fn">Função</th><th data-k="fo">Fonte</th>
+        <th data-k="emp" class="num">Empenhado</th><th data-k="liq" class="num">Liquidado</th><th data-k="pag" class="num">Pago</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="rodape-t"><span id="tInfo"></span><button class="btn" id="btnMais" type="button">Mostrar mais</button></div>
+</section>
+
+<style>
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.notas{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:18px;font-size:15px}
+.notas h2{font-size:17px;margin-bottom:6px}
+.notas li{margin:4px 0}
+</style>
+<div class="acoes">
+  <button class="btn" id="btnCsv" type="button">Baixar planilha (CSV) dos empenhos</button>
+  <button class="btn" id="btnCsvRes" type="button">Baixar planilha (CSV) dos resumos</button>
+  <button class="btn" id="btnPrint" type="button">Imprimir / salvar em PDF</button>
+</div>
+<section class="notas" aria-labelledby="hNotas">
+  <h2 id="hNotas">Notas de cálculo</h2>
+  <ul>
+    <li><b>Empenhado</b> = emissões de empenho − anulações, com data dentro do período.</li>
+    <li><b>Liquidado</b> = liquidações − estornos de liquidação.</li>
+    <li><b>Pago</b> = pagamentos + retenções − estornos. Conferência: liquidado = pagamentos + retenções + a pagar.</li>
+    <li><b>Dotação atualizada</b> = fixação + suplementações − reduções, somadas de janeiro até o mês final (sempre desde janeiro, mesmo que o período comece depois). A dotação <b>não é filtrada pela modalidade</b>, porque o portal não a informa nos registros de dotação. O "% empenhado" compara a dotação com o empenhado de janeiro até o mês final, incluindo as intraorçamentárias.</li>
+    <li><b>Restos a pagar pagos</b> = movimentos "Pagamento de restos a pagar" (menos estornos), de empenhos de anos anteriores. Ficam separados do pago do exercício.</li>
+    <li><b>Intraorçamentárias</b> (modalidade 91) são repasses entre órgãos do próprio município, como a contribuição patronal ao ARARIPREV. Elas vêm excluídas por padrão para não contar o mesmo dinheiro duas vezes.</li>
+    <li><b>Assistência Social</b> = Fundo Municipal de Assistência Social (UG 4) + despesas da função 08 pagas pela Prefeitura (UG 2), como o Conselho Tutelar e a Secretaria da Mulher. A caixa "Incluir função 08 da Prefeitura" liga e desliga essa parte.</li>
+    <li>As contas são feitas em centavos inteiros. CPFs aparecem sempre mascarados (***.123.456-**).</li>
+  </ul>
+</section>
+</div>
+
+<div class="aba" id="aba-siconfi" hidden>
+<style>
+.sic{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px}
+.sic p{max-width:80ch}
+#tSic tr.dest td{background:var(--okBg);font-weight:600}
+#tSic td.alto{color:var(--err);font-weight:600}
+#tSic tr.sub td:first-child{padding-left:24px;color:var(--mut)}
+</style>
+<section class="sic">
+  <h2 style="font-size:20px">Portal da Transparência × Siconfi (RREO, Anexo 2)</h2>
+  <p>Compara, função por função, o que o portal mostra com o que a Prefeitura informou ao Tesouro Nacional no Relatório Resumido da Execução Orçamentária (RREO), no mesmo bimestre. Valores acumulados de janeiro até o fim do bimestre, sem as intraorçamentárias.</p>
+  <div class="campos">
+    <label class="campo">Ano<select id="sAno"></select></label>
+    <label class="campo">Bimestre<select id="sBim"></select></label>
+    <button class="btn pri" id="btnSic" type="button">Comparar</button>
+  </div>
+  <p id="sicStatus" style="font-size:14px;color:var(--mut)"></p>
+  <div class="scroll"><table id="tSic"></table></div>
+  <p style="font-size:13px;color:var(--mut)">Diferenças acima de 1% ficam em vermelho. A dotação do portal inclui as intraorçamentárias (o portal não informa a modalidade da dotação), e a do RREO não inclui, por isso pode haver diferença na dotação. O RREO é preenchido pela Prefeitura e pode ser retificado depois.</p>
+</section>
+</div>
+
+<div class="aba" id="aba-tec" hidden>
+<style>
+.tec{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px}
+.tec h2{font-size:18px;margin-bottom:6px}
+.tec+.tec{margin-top:14px}
+.ok{color:var(--pag);font-weight:700}.ruim{color:var(--err);font-weight:700}
+pre.log{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;max-height:300px;overflow:auto;white-space:pre-wrap}
+</style>
+<p style="margin-top:18px">Esta área é para quem cuida do painel. Quem só quer acompanhar as despesas não precisa mexer aqui.</p>
+<section class="tec">
+  <h2>Configurações da carga</h2>
+  <div class="campos">
+    <label class="campo">Consultas ao mesmo tempo<select id="cConc"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>6</option><option>8</option><option>10</option></select></label>
+    <label class="campo">Como dividir a carga<select id="cModo"><option value="mensal">1 lote por órgão e mês (padrão)</option><option value="anual">1 lote por órgão com o período inteiro</option></select></label>
+    <label class="campo">Atualização automática<select id="cAuto"><option value="0">Desligada</option><option value="15">A cada 15 min</option><option value="30">A cada 30 min</option><option value="60">A cada 60 min</option></select></label>
+    <button class="btn" id="btnRecarregar" type="button">Recarregar tudo (ignorar o que está guardado)</button>
+    <button class="btn" id="btnLimparCache" type="button">Apagar dados guardados</button>
+  </div>
+  <p id="cacheInfo" style="font-size:13px;color:var(--mut)"></p>
+</section>
+<section class="tec">
+  <h2>Teste dos lotes (item 4.1)</h2>
+  <p style="font-size:14px">Soma os 12 lotes mensais de um órgão e compara, centavo a centavo, com uma única chamada de janeiro até o mês final.</p>
+  <div class="campos">
+    <label class="campo">Órgão<select id="dUG"></select></label>
+    <label class="campo">Até o mês<select id="dMes"></select></label>
+    <button class="btn pri" id="btnTeste41" type="button">Rodar teste</button>
+  </div>
+  <div id="res41"></div>
+</section>
+<section class="tec">
+  <h2>Tipos de movimento encontrados</h2>
+  <p style="font-size:14px">Todos os tipos que vieram nos dados carregados, como cada um foi classificado e a soma de cada tipo. "Não usado" quer dizer que o tipo não entra em nenhum total.</p>
+  <button class="btn" id="btnTipos" type="button">Listar tipos dos dados carregados</button>
+  <div id="resTipos" class="scroll"></div>
+</section>
+<section class="tec">
+  <h2>Unidades gestoras</h2>
+  <p style="font-size:14px">Procura quais códigos de unidade gestora (0 a 40) têm dados no ano e confere se a soma dos órgãos bate com a consulta do município inteiro (sem código).</p>
+  <div class="campos">
+    <button class="btn" id="btnVarrer" type="button">Procurar unidades gestoras (janeiro)</button>
+    <label class="campo">Mês da conferência<select id="dMesMun"></select></label>
+    <button class="btn" id="btnConfMun" type="button">Conferir soma dos órgãos × município</button>
+  </div>
+  <div id="resUGs" class="scroll"></div>
+</section>
+<section class="tec">
+  <h2>Conferência com o script de validação</h2>
+  <p style="font-size:14px">Gera o arquivo <code>totais-painel.json</code> com os totais do painel (UG 4, função 08 da UG 2 e município, no mês final e no ano). Depois coloque o arquivo na pasta <code>validacao</code> e dê duplo clique em <code>conferir.bat</code>.</p>
+  <button class="btn" id="btnTotais" type="button">Gerar totais para conferência</button>
+  <div id="resTotais" class="scroll"></div>
+</section>
+<section class="tec">
+  <h2>Medir o tempo de carga</h2>
+  <p style="font-size:14px">Mede o tempo para carregar a visão atual com 1 e com 6 consultas ao mesmo tempo, sem e com os dados guardados.</p>
+  <button class="btn" id="btnMedir" type="button">Medir</button>
+  <div id="resMedir" class="scroll"></div>
+</section>
+<section class="tec">
+  <h2>Erros registrados</h2>
+  <pre class="log" id="logErros">Nenhum erro.</pre>
+</section>
+</div>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);width:min(760px,96vw);max-height:88vh;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surf)}
+.dlg-b{padding:16px;overflow:auto}
+.dlg-b dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 12px;margin:0 0 14px;font-size:14px}
+.dlg-b dt{color:var(--mut)}
+.dlg-b dd{margin:0}
+footer.rod{margin:28px 0 40px;font-size:13px;color:var(--mut)}
+#printHead{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  header.top{background:#fff;color:#000;padding:0}
+  #btnTema,.passo,.abas,#prog,.acoes,.ghead button,#btnMais,.tabela .ghead input,#aba-siconfi,#aba-tec,dialog{display:none!important}
+  #printHead{display:block;font-size:13px;margin:6px 0 10px}
+  .card,.gbox,.tabela,.notas{break-inside:avoid;border-color:#999}
+  .gcanvas{height:260px}
+  .aba#aba-painel{display:block!important}
+}
+</style>
+<div id="printHead"></div>
+<footer class="rod">
+  <p>Fonte: API de dados abertos do Portal da Transparência de Araripina (e-Pública) e API do Siconfi (Tesouro Nacional). Os dados ficam guardados no seu navegador para abrir mais rápido. Os meses fechados vêm do que está guardado, e o mês atual e o anterior são sempre buscados de novo.</p>
+</footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dlg-h"><h2 id="dlgT" style="font-size:18px">Empenho</h2><button class="btn" id="dlgX" type="button">Fechar</button></div>
+  <div class="dlg-b" id="dlgB"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+"use strict";
+{
+/* ================= Configuração ================= */
+const API = "https://transparencia.e-publica.net/epublica-portal/rest/araripina/api/v1/despesa";
+const SICONFI = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo";
+const IBGE = 2601102;
+// Unidades gestoras conhecidas. Confira na Área técnica > Procurar unidades gestoras.
+const UGS_PADRAO = [
+  { c: 2, s: "Prefeitura", n: "Prefeitura Municipal de Araripina" },
+  { c: 3, s: "Saúde (FMS)", n: "Fundo Municipal de Saúde" },
+  { c: 4, s: "Assistência (FMAS)", n: "Fundo Municipal de Assistência Social" },
+  { c: 5, s: "AEDA", n: "Autarquia Educacional do Araripe" },
+  { c: 7, s: "ARARIPREV", n: "Fundo Previdenciário (ARARIPREV)" },
+  { c: 8, s: "Educação (FME)", n: "Fundo Municipal de Educação" },
+  { c: 10, s: "Câmara", n: "Câmara Municipal de Araripina", leg: true },
+  { c: 11, s: "FMDCA", n: "Fundo Mun. dos Direitos da Criança e do Adolescente" },
+  { c: 12, s: "Mobilidade Urbana", n: "Autarquia de Mobilidade Urbana, Trânsito e Transporte" },
+  { c: 13, s: "Meio Ambiente", n: "Agência Municipal de Meio Ambiente" }
+];
+const ATALHOS = {
+  mun:   { nome: "Município inteiro", ug: "todas", desc: "Todos os órgãos: Prefeitura, fundos, autarquias e Câmara." },
+  exec:  { nome: "Poder Executivo", ug: "exec", desc: "Todos os órgãos, menos a Câmara Municipal." },
+  as:    { nome: "Assistência Social", ug: "as", desc: "Fundo Municipal de Assistência Social (UG 4) + função 08 da Prefeitura (Conselho Tutelar, Secretaria da Mulher)." },
+  saude: { nome: "Saúde", ug: "todas", fn: 10, desc: "Função 10 (Saúde) em todos os órgãos." },
+  edu:   { nome: "Educação", ug: "todas", fn: 12, desc: "Função 12 (Educação) em todos os órgãos." }
+};
+const MESES = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const MESES_L = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const FUNCOES = { 1:"Legislativa",2:"Judiciária",3:"Essencial à Justiça",4:"Administração",5:"Defesa Nacional",6:"Segurança Pública",7:"Relações Exteriores",8:"Assistência Social",9:"Previdência Social",10:"Saúde",11:"Trabalho",12:"Educação",13:"Cultura",14:"Direitos da Cidadania",15:"Urbanismo",16:"Habitação",17:"Saneamento",18:"Gestão Ambiental",19:"Ciência e Tecnologia",20:"Agricultura",21:"Organização Agrária",22:"Indústria",23:"Comércio e Serviços",24:"Comunicações",25:"Energia",26:"Transporte",27:"Desporto e Lazer",28:"Encargos Especiais",99:"Reserva de Contingência" };
+
+/* ================= Utilidades ================= */
+const $ = id => document.getElementById(id);
+const pad2 = n => String(n).padStart(2, "0");
+const sem = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const fmtCompact = new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 });
+const brl = c => fmtBRL.format((c || 0) / 100);
+const brlC = c => "R$ " + fmtCompact.format((c || 0) / 100);
+const pct = (a, b) => b ? (a / b * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%" : "—";
+const hhmm = t => t ? new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "—";
+const dataHora = t => t ? new Date(t).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—";
+function fmtData(s) {
+  s = String(s || "");
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : s.slice(0, 10);
+}
+const espera = (ms, signal) => new Promise((res, rej) => {
+  const t = setTimeout(res, ms);
+  signal?.addEventListener("abort", () => { clearTimeout(t); rej(new DOMException("cancelado", "AbortError")); }, { once: true });
+});
+const erros = [];
+function logErro(txt) {
+  erros.push(new Date().toLocaleTimeString("pt-BR") + " — " + txt);
+  if (erros.length > 200) erros.shift();
+  const el = $("logErros"); if (el) el.textContent = erros.join("\n");
+}
+addEventListener("error", e => logErro("Erro de script: " + (e.message || e)));
+addEventListener("unhandledrejection", e => logErro("Erro: " + (e.reason?.message || e.reason)));
+function lsGet(k, def) { try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch { return def; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+
+let UGS = (() => { const x = lsGet("pd:ugs", null); return Array.isArray(x) && x.length ? x : UGS_PADRAO; })();
+const ugInfo = c => UGS.find(u => u.c === c) || { c, s: "UG " + c, n: "Unidade gestora " + c };
+
+/* ================= Classificação dos movimentos ================= */
+// Os tipos reais aparecem na Área técnica > Tipos de movimento. Tipo desconhecido não entra em total.
+const CLS = new Map();
+function classe(tipo) {
+  let c = CLS.get(tipo);
+  if (c) return c;
+  const t = sem(tipo);
+  const s = /^(estorno|anulacao|cancelamento)/.test(t) ? -1 : 1;
+  if (t.includes("restos a pagar")) c = t.includes("pagamento") ? ["rp", s] : ["rpx", s];
+  else if (t.includes("fixacao") || t.includes("suplementacao")) c = ["dot", 1];
+  else if (t.includes("reducao")) c = ["dot", -1];
+  else if (t.includes("liquidac")) c = ["liq", s];
+  else if (t.includes("pagamento")) c = ["pag", s];
+  else if (t.includes("retenc")) c = ["ret", s];
+  else if (t.includes("empenho")) c = ["emp", s];
+  else c = ["?", 0];
+  CLS.set(tipo, c);
+  return c;
+}
+const NOME_CLASSE = { emp: "Empenhado", liq: "Liquidado", pag: "Pago (pagamento)", ret: "Pago (retenção)", dot: "Dotação", rp: "Restos a pagar pagos", rpx: "Não usado (outro movimento de restos a pagar)", "?": "Não usado (tipo desconhecido)" };
+
+/* ================= Normalização ================= */
+function mascarar(doc) {
+  const d = String(doc || "").replace(/\D/g, "");
+  if (d.length === 11) return { pf: true, m: `***.${d.slice(3,6)}.${d.slice(6,9)}-**` };
+  if (d.length === 14) return { pf: false, m: `${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5,8)}/${d.slice(8,12)}-${d.slice(12)}` };
+  return { pf: false, m: d ? "documento informado" : "" };
+}
+function normalizar(reg, ug) {
+  const r = reg && reg.registro ? reg.registro : (reg || {});
+  const e = r.empenho || null;
+  const d = r.despesa || {};
+  const nat = r.naturezaDespesa || {};
+  const p = (r.fornecedor && r.fornecedor.pessoa) || {};
+  const doc = mascarar(p.cpfCnpj);
+  const mv = [];
+  for (const m of r.listMovimentos || []) {
+    if (!m || !m.dataMovimento) continue;
+    mv.push([String(m.dataMovimento).slice(0, 10), String(m.tipoMovimento || ""), Math.round((Number(m.valorMovimento) || 0) * 100)]);
+  }
+  const fc = d.funcao && d.funcao.codigo != null ? Number(d.funcao.codigo) : null;
+  return {
+    ug,
+    n: e && e.numero != null ? String(e.numero) : null,
+    emi: e ? String(e.emissao || "") : "",
+    obj: e ? String(e.objetoResumido || "").trim() : "",
+    uo: (r.unidadeOrcamentaria && r.unidadeOrcamentaria.denominacao) || "—",
+    fc,
+    fn: fc != null ? `${pad2(fc)} · ${(d.funcao.denominacao || FUNCOES[fc] || "")}` : "Sem função",
+    sf: (d.subfuncao && d.subfuncao.denominacao) || "",
+    pg: (d.programa && d.programa.denominacao) || "",
+    ac: (d.acao && d.acao.denominacao) || "Sem ação",
+    fo: String((r.fonteRecurso && r.fonteRecurso.denominacao) || "Sem fonte").replace(/^MSC\s*-\s*/i, ""),
+    mod: nat.modalidadeAplicacao && nat.modalidadeAplicacao.codigo != null ? Number(nat.modalidadeAplicacao.codigo) : null,
+    el: (nat.elemento && nat.elemento.denominacao) || "",
+    cr: String(p.nome || "").replace(/\s+/g, " ").trim(),
+    doc: doc.m, pf: doc.pf,
+    mv
+  };
+}
+function fonteGrupoAS(f) {
+  const t = sem(f);
+  if (/fnas|fundo nacional de assist/.test(t)) return "FNAS (federal)";
+  if (/feas|fundos? estadua(l|is) de assist/.test(t)) return "FEAS (estadual)";
+  if (/recursos? (livres|proprios|nao vinculados)|^1?\.?500\b/.test(t)) return "Recursos próprios";
+  return "Outras fontes";
+}
+const curto = (s, n = 42) => (s = String(s || "")).length > n ? s.slice(0, n - 1) + "…" : s;
+
+/* ================= Guarda local (IndexedDB, com localStorage de reserva) ================= */
+const Guarda = {
+  db: undefined,
+  abrir() {
+    if (this.db !== undefined) return Promise.resolve(this.db);
+    return new Promise(res => {
+      try {
+        const q = indexedDB.open("painel-despesas-araripina", 1);
+        q.onupgradeneeded = () => q.result.createObjectStore("lotes");
+        q.onsuccess = () => { this.db = q.result; res(this.db); };
+        q.onerror = () => { this.db = null; res(null); };
+      } catch { this.db = null; res(null); }
+    });
+  },
+  async ler(k) {
+    const db = await this.abrir();
+    if (!db) return lsGet("pd:l:" + k, null);
+    return new Promise(res => {
+      try { const q = db.transaction("lotes").objectStore("lotes").get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }
+      catch { res(null); }
+    });
+  },
+  async gravar(k, v) {
+    const db = await this.abrir();
+    if (!db) return lsSet("pd:l:" + k, v);
+    return new Promise(res => {
+      try { const tx = db.transaction("lotes", "readwrite"); tx.objectStore("lotes").put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); }
+      catch { res(false); }
+    });
+  },
+  async apagar() {
+    try { Object.keys(localStorage).filter(k => k.startsWith("pd:l:")).forEach(k => localStorage.removeItem(k)); } catch {}
+    const db = await this.abrir();
+    if (!db) return;
+    await new Promise(res => { try { const tx = db.transaction("lotes", "readwrite"); tx.objectStore("lotes").clear(); tx.oncomplete = res; tx.onerror = res; } catch { res(); } });
+  },
+  async contar() {
+    const db = await this.abrir();
+    if (!db) return null;
+    return new Promise(res => { try { const q = db.transaction("lotes").objectStore("lotes").count(); q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch { res(null); } });
+  }
+};
+
+/* ================= Download com tempo limite e novas tentativas ================= */
+// Algumas pré-visualizações (por exemplo, a de apps de chat) repassam o fetch por postMessage e
+// não aceitam o "signal". Nesse caso o painel passa a buscar sem ele e controla o tempo por conta própria.
+let SEM_SINAL = false;
+const erroDeClone = e => e && (e.name === "DataCloneError" || /could not be cloned|postMessage/i.test(e.message || ""));
+function buscar(url, sinal) {
+  const op = { headers: { Accept: "application/json" } };
+  if (!SEM_SINAL) {
+    try {
+      return fetch(url, { ...op, signal: sinal }).catch(e => {
+        if (erroDeClone(e)) { SEM_SINAL = true; return buscar(url, sinal); }
+        throw e;
+      });
+    } catch (e) {
+      if (!erroDeClone(e)) return Promise.reject(e);
+      SEM_SINAL = true;
+    }
+  }
+  return new Promise((res, rej) => {
+    const cancelar = () => rej(new DOMException("cancelado", "AbortError"));
+    if (sinal.aborted) return cancelar();
+    sinal.addEventListener("abort", cancelar, { once: true });
+    fetch(url, op).then(res, rej);
+  });
+}
+async function baixar(url, signal) {
+  let ultimo;
+  for (let tent = 0; tent <= 3; tent++) {
+    if (signal?.aborted) throw new DOMException("cancelado", "AbortError");
+    const c = new AbortController();
+    let esgotou = false;
+    const aoCancelar = () => c.abort();
+    signal?.addEventListener("abort", aoCancelar, { once: true });
+    const timer = setTimeout(() => { esgotou = true; c.abort(); }, 30000);
+    try {
+      const r = await buscar(url, c.signal);
+      if (!r.ok) throw new Error(r.status === 401 ? "HTTP 401 — o portal recusou o acesso (ele só atende conexões do Brasil)" : "HTTP " + r.status);
+      const buf = await Promise.race([r.arrayBuffer(), new Promise((_, rej) => c.signal.addEventListener("abort", () => rej(new DOMException("cancelado", "AbortError")), { once: true }))]);
+      return { json: JSON.parse(new TextDecoder("utf-8").decode(buf)), bytes: buf.byteLength };
+    } catch (e) {
+      if (signal?.aborted) throw new DOMException("cancelado", "AbortError");
+      ultimo = esgotou ? new Error("tempo esgotado (30 s)") : e;
+      if (tent < 3) await espera([1000, 2000, 4000][tent], signal);
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", aoCancelar);
+    }
+  }
+  throw ultimo;
+}
+const urlLote = (ug, ano, mi, mf) => `${API}?periodo_inicial=${pad2(mi)}/${ano}&periodo_final=${pad2(mf)}/${ano}` + (ug == null ? "" : `&codigo_unidade=${ug}`);
+
+/* ================= Lotes e fila ================= */
+const LOTES = new Map(); // chave -> lote
+function mesAberto(ano, mes) {
+  const h = new Date();
+  const dif = (h.getFullYear() * 12 + h.getMonth() + 1) - (ano * 12 + mes);
+  return dif <= 1;
+}
+function mesFuturo(ano, mes) {
+  const h = new Date();
+  return ano * 12 + mes > h.getFullYear() * 12 + h.getMonth() + 1;
+}
+function ordenarUGs(lista) {
+  const prio = c => c === 4 ? 0 : c === 2 ? 1 : 2;
+  return [...lista].sort((a, b) => prio(a) - prio(b) || a - b);
+}
+function planejar(ano, ugs, mf, modo) {
+  const lotes = [];
+  for (const ug of ordenarUGs(ugs)) {
+    if (modo === "anual") lotes.push({ chave: `${ano}|${ug}|1-${mf}`, ug, ano, mi: 1, mf });
+    else for (let m = mf; m >= 1; m--) lotes.push({ chave: `${ano}|${ug}|${m}`, ug, ano, mi: m, mf: m });
+  }
+  // prioridade: UG 4 e 2 primeiro (já ordenado); dentro do órgão, do mês mais recente para o mais antigo
+  return lotes;
+}
+const aberto = l => { for (let m = l.mi; m <= l.mf; m++) if (mesAberto(l.ano, m)) return true; return false; };
+
+// Executa as tarefas com no máximo "conc" ao mesmo tempo (nunca todas de uma vez).
+function filaParalela(tarefas, conc, signal) {
+  return new Promise(res => {
+    let i = 0, ativos = 0, feitas = 0;
+    if (!tarefas.length) return res();
+    const prox = () => {
+      if (signal?.aborted) return res();
+      while (ativos < conc && i < tarefas.length) {
+        const t = tarefas[i++]; ativos++;
+        Promise.resolve().then(t).catch(() => {}).finally(() => {
+          ativos--; feitas++;
+          if (feitas === tarefas.length) res(); else prox();
+        });
+      }
+    };
+    prox();
+  });
+}
+
+/* Carrega um conjunto de lotes. Retorna as chaves; avisa a cada lote recebido. */
+async function carregar({ ano, ugs, mf, modo, forcar = false, conc = 6, signal, aoLote, estat }) {
+  const plano = planejar(ano, ugs, mf, modo);
+  const rede = [];
+  for (const p of plano) {
+    let l = LOTES.get(p.chave);
+    if (!l) { l = { ...p, st: "pendente", rows: null, at: 0, bytes: 0, origem: "" }; LOTES.set(p.chave, l); }
+    if (mesFuturo(p.ano, p.mi)) { l.st = "ok"; l.rows = []; l.origem = "futuro"; continue; }
+    if (!forcar && l.st === "ok" && l.rows && !aberto(l)) continue; // já na memória e mês fechado
+    if (!forcar && !(l.st === "ok" && l.rows)) {
+      const g = await Guarda.ler(p.chave);
+      if (g && Array.isArray(g.rows)) {
+        l.rows = g.rows; l.at = g.at; l.st = "ok"; l.origem = "guardado";
+        aoLote?.(l);
+        if (!aberto(l)) continue; // mês fechado: fica o guardado
+      }
+    }
+    if (l.st !== "ok") l.st = "pendente";
+    rede.push(l);
+  }
+  if (estat) { estat.total = plano.length; estat.rede = rede.length; }
+  const tarefas = rede.map(l => () => baixarLote(l, signal, aoLote, estat));
+  await filaParalela(tarefas, conc, signal);
+  return plano.map(p => p.chave);
+}
+async function baixarLote(l, signal, aoLote, estat) {
+  const tinhaDados = l.st === "ok";
+  l.carregando = true; l.erro = "";
+  try {
+    const { json, bytes } = await baixar(urlLote(l.ug, l.ano, l.mi, l.mf), signal);
+    const regs = Array.isArray(json.registros) ? json.registros : (Array.isArray(json) ? json : []);
+    l.rows = regs.map(r => normalizar(r, l.ug));
+    l.at = Date.now(); l.st = "ok"; l.origem = "rede"; l.bytes = bytes; l.portalAtualizacao = json.ultimaAtualizacao || "";
+    if (estat) { estat.bytes = (estat.bytes || 0) + bytes; }
+    Guarda.gravar(l.chave, { rows: l.rows, at: l.at, bytes });
+  } catch (e) {
+    if (e.name === "AbortError") { l.carregando = false; return; }
+    l.erro = e.message || String(e);
+    if (!tinhaDados) l.st = "erro"; else l.erroAtualizar = true;
+    logErro(`Lote ${ugInfo(l.ug).s} ${l.mi === l.mf ? MESES[l.mi - 1] : MESES[l.mi - 1] + "–" + MESES[l.mf - 1]}/${l.ano}: ${l.erro}`);
+  } finally {
+    l.carregando = false;
+    aoLote?.(l);
+  }
+}
+
+/* ================= Estado da tela ================= */
+const S = {
+  ano: new Date().getFullYear(), ini: 1, fim: new Date().getMonth() + 1,
+  ug: "as", at: "as", fn: "", uo: "", fo: "", ac: "",
+  intra: false, pf08: true, ocultar: true, tab: "painel"
+};
+let Q = null;           // consulta atual {ano, ini, fim, ugs, chaves, ...}
+let CTRL = null;        // cancela a consulta anterior
+let limite = 50, ordem = { k: "pag", d: -1 };
+const CH = {};          // gráficos
+
+function lerURL() {
+  const p = new URLSearchParams(location.search);
+  const num = (k, d, a, b) => { const v = Number(p.get(k)); return Number.isInteger(v) && v >= a && v <= b ? v : d; };
+  S.ano = num("ano", S.ano, 2015, 2100);
+  S.ini = num("ini", S.ini, 1, 12);
+  S.fim = num("fim", S.fim, 1, 12);
+  if (S.ini > S.fim) [S.ini, S.fim] = [S.fim, S.ini];
+  const at = p.get("at");
+  const ug = p.get("ug");
+  if (at && ATALHOS[at]) { S.at = at; S.ug = ATALHOS[at].ug; }
+  else if (ug) { S.at = ""; }
+  if (ug && (ug === "todas" || ug === "exec" || ug === "as" || /^\d+$/.test(ug))) S.ug = ug;
+  if (S.ug === "as") S.at = "as";
+  for (const k of ["fn", "uo", "fo", "ac"]) S[k] = p.get(k) || "";
+  S.intra = p.get("intra") === "1";
+  S.pf08 = p.get("pf08") !== "0";
+  S.ocultar = p.get("pf") !== "0";
+  S.tab = ["painel", "siconfi", "tec"].includes(p.get("tab")) ? p.get("tab") : "painel";
+}
+function gravarURL() {
+  const p = new URLSearchParams();
+  p.set("ano", S.ano); p.set("ini", S.ini); p.set("fim", S.fim); p.set("ug", S.ug);
+  if (S.at) p.set("at", S.at);
+  for (const k of ["fn", "uo", "fo", "ac"]) if (S[k]) p.set(k, S[k]);
+  if (S.intra) p.set("intra", "1");
+  if (!S.pf08) p.set("pf08", "0");
+  if (!S.ocultar) p.set("pf", "0");
+  if (S.tab !== "painel") p.set("tab", S.tab);
+  try { history.replaceState(null, "", location.pathname + "?" + p.toString()); } catch {}
+}
+function ugsDe(v) {
+  if (v === "todas") return UGS.map(u => u.c);
+  if (v === "exec") return UGS.filter(u => !u.leg).map(u => u.c);
+  if (v === "as") return [4, 2];
+  return [Number(v)];
+}
+
+/* ================= Montagem dos controles ================= */
+function opcoes(sel, itens, val) {
+  sel.innerHTML = itens.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
+  if (val != null) sel.value = String(val);
+}
+function montarControles() {
+  const hoje = new Date().getFullYear();
+  const anos = []; for (let a = hoje; a >= 2019; a--) anos.push([a, a]);
+  opcoes($("fAno"), anos, S.ano); opcoes($("sAno"), anos, S.ano);
+  const meses = MESES.map((m, i) => [i + 1, m]);
+  opcoes($("fIni"), meses, S.ini); opcoes($("fFim"), meses, S.fim);
+  opcoes($("dMes"), meses, S.fim); opcoes($("dMesMun"), meses, S.fim);
+  opcoes($("sBim"), [1,2,3,4,5,6].map(b => [b, `${b}º bimestre (${MESES[b*2-2]}–${MESES[b*2-1]})`]), Math.max(1, Math.floor(S.fim / 2)));
+  const ugOps = [["todas", "Todos os órgãos"], ["exec", "Poder Executivo (sem a Câmara)"], ["as", "Assistência Social (UG 4 + função 08 da UG 2)"], ...UGS.map(u => [u.c, `${u.n} (UG ${u.c})`])];
+  opcoes($("fUG"), ugOps, S.ug);
+  opcoes($("dUG"), UGS.map(u => [u.c, `${u.n} (UG ${u.c})`]), 4);
+  $("fIntra").checked = !S.intra;
+  $("fPf08").checked = S.pf08;
+  $("fOcultarPF").checked = S.ocultar;
+  const cfg = lsGet("pd:cfg", {});
+  if (cfg.conc) $("cConc").value = String(cfg.conc);
+  if (cfg.modo) $("cModo").value = cfg.modo;
+  if (cfg.auto != null) $("cAuto").value = String(cfg.auto);
+  marcarAtalho();
+  mostrarAba(S.tab);
+}
+function marcarAtalho() {
+  for (const b of $("atalhos").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.at === S.at));
+  $("atDesc").textContent = S.at ? ATALHOS[S.at].desc : "Seleção livre de órgão.";
+  $("lblPf08").hidden = S.ug !== "as";
+}
+function lerForm() {
+  S.ano = Number($("fAno").value);
+  S.ini = Number($("fIni").value); S.fim = Number($("fFim").value);
+  if (S.ini > S.fim) { [S.ini, S.fim] = [S.fim, S.ini]; $("fIni").value = S.ini; $("fFim").value = S.fim; }
+  S.ug = $("fUG").value;
+}
+const config = () => ({ conc: Number($("cConc").value) || 6, modo: $("cModo").value || "mensal", auto: Number($("cAuto").value) || 0 });
+
+/* ================= Consulta ================= */
+async function consultar({ forcar = false } = {}) {
+  lerForm(); gravarURL();
+  CTRL?.abort();
+  const ctrl = CTRL = new AbortController();
+  const { conc, modo } = config();
+  const ugs = ugsDe(S.ug);
+  const estat = { bytes: 0, t0: performance.now() };
+  Q = { ano: S.ano, ini: S.ini, fim: S.fim, ugs, modo, chaves: planejar(S.ano, ugs, S.fim, modo).map(p => p.chave), estat, fim_: false };
+  const q = Q;
+  $("prog").hidden = false;
+  mostrarProgresso();
+  preencherFiltros(); render();
+  await carregar({ ano: q.ano, ugs, mf: q.fim, modo, forcar, conc, signal: ctrl.signal, estat,
+    aoLote: () => { if (Q === q) { mostrarProgresso(); agendarRender(); } } });
+  if (Q !== q || ctrl.signal.aborted) return;
+  q.fim_ = true; q.tempo = performance.now() - estat.t0;
+  mostrarProgresso();
+  registrarColeta();
+  preencherFiltros(); render();
+}
+function lotesDaConsulta() { return Q ? Q.chaves.map(k => LOTES.get(k)).filter(Boolean) : []; }
+function mostrarProgresso() {
+  const ls = lotesDaConsulta();
+  const ok = ls.filter(l => l.st === "ok").length, err = ls.filter(l => l.st === "erro").length;
+  const carregando = ls.filter(l => l.carregando).length;
+  const tot = ls.length || 1;
+  $("progBar").style.width = ((ok + err) / tot * 100) + "%";
+  const terminou = Q && Q.fim_;
+  $("progTxt").textContent = terminou
+    ? (err === ls.length && err ? `Nenhuma parte carregou. Se você abriu o painel por uma pré-visualização (dentro de um app ou e-mail), baixe o arquivo index.html e abra com duplo clique no Chrome ou Edge, com internet.`
+      : err ? `Carregado com ${err} parte(s) faltando. Use "tentar de novo" abaixo.` : "Dados carregados.")
+    : `Carregando os dados do portal… ${ok} de ${ls.length} partes prontas${carregando ? ` (${carregando} baixando agora)` : ""}.`;
+  const seg = Q ? ((terminou ? Q.tempo : performance.now() - Q.estat.t0) / 1000) : 0;
+  $("progMeta").textContent = `Partes prontas: ${ok}/${ls.length} · falhas: ${err} · baixado: ${((Q?.estat.bytes || 0) / 1048576).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB · tempo: ${seg.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} s`;
+  $("falhas").innerHTML = ls.filter(l => l.st === "erro" || l.erroAtualizar).map(l =>
+    `<div><span>${esc(ugInfo(l.ug).s)} — ${l.mi === l.mf ? MESES_L[l.mi - 1] : MESES[l.mi - 1] + " a " + MESES[l.mf - 1]}/${l.ano}: ${l.st === "erro" ? "não carregou" : "não atualizou (mostrando o que estava guardado)"} (${esc(l.erro)})</span><button type="button" data-retry="${esc(l.chave)}">tentar de novo</button></div>`).join("");
+}
+$("falhas").addEventListener("click", async e => {
+  const k = e.target.dataset?.retry; if (!k) return;
+  const l = LOTES.get(k); if (!l || l.carregando) return;
+  e.target.disabled = true; e.target.textContent = "tentando…";
+  l.erroAtualizar = false;
+  if (!CTRL || CTRL.signal.aborted) CTRL = new AbortController();
+  await baixarLote(l, CTRL.signal, () => {}, Q?.estat);
+  mostrarProgresso(); preencherFiltros(); render();
+});
+
+let renderPend = false, ultimoRender = 0;
+function agendarRender() {
+  if (renderPend) return;
+  renderPend = true;
+  const atraso = Math.max(0, 350 - (performance.now() - ultimoRender));
+  setTimeout(() => requestAnimationFrame(() => { renderPend = false; ultimoRender = performance.now(); preencherFiltros(); render(); }), atraso);
+}
+
+/* ================= Seleção das linhas ================= */
+function linhasConsulta() {
+  const out = [];
+  for (const l of lotesDaConsulta()) if (l.rows) for (const r of l.rows) out.push(r);
+  return out;
+}
+function noEscopo(r) {
+  if (S.ug === "as") { if (r.ug === 4) return true; return r.ug === 2 && r.fc === 8 && S.pf08; }
+  const a = S.at && ATALHOS[S.at];
+  if (a && a.fn && r.fc !== a.fn) return false;
+  return true;
+}
+function passaFiltros(r, ignora) {
+  if (ignora !== "fn" && S.fn && r.fn !== S.fn) return false;
+  if (ignora !== "uo" && S.uo && r.uo !== S.uo) return false;
+  if (ignora !== "fo" && S.fo && r.fo !== S.fo) return false;
+  if (ignora !== "ac" && S.ac && r.ac !== S.ac) return false;
+  return true;
+}
+function preencherFiltros() {
+  const base = linhasConsulta().filter(noEscopo);
+  for (const [k, id] of [["fn", "fFn"], ["uo", "fUO"], ["fo", "fFo"], ["ac", "fAc"]]) {
+    const vals = [...new Set(base.filter(r => passaFiltros(r, k)).map(r => r[k]))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    if (S[k] && !vals.includes(S[k])) vals.unshift(S[k]);
+    const sel = $(id);
+    const atual = [...sel.options].map(o => o.value).join("\u0001");
+    const novo = ["", ...vals].join("\u0001");
+    if (atual !== novo) opcoes(sel, [["", "Todas"], ...vals.map(v => [v, curto(v, 70)])], S[k]);
+    else sel.value = S[k];
+  }
+}
+
+/* ================= Cálculo ================= */
+// Soma em centavos. Devolve totais e agrupamentos do período.
+function calcular(rows, { ano, ini, fim, intra }) {
+  const T = { dot: 0, emp: 0, empAno: 0, liq: 0, pag: 0, ret: 0, rp: 0 };
+  const G = { ug: new Map(), fn: new Map(), fo: new Map(), ac: new Map(), cr: new Map() };
+  const mes = Array.from({ length: 12 }, () => ({ emp: 0, liq: 0, pag: 0 }));
+  const emp = new Map();
+  const add = (map, k, e, l, p, extra) => {
+    let g = map.get(k); if (!g) { g = { k, emp: 0, liq: 0, pag: 0, ...extra }; map.set(k, g); }
+    g.emp += e; g.liq += l; g.pag += p;
+  };
+  for (const r of rows) {
+    const fora = !intra && r.mod === 91;
+    let e = 0, l = 0, p = 0, rp = 0, mexe = false;
+    for (const [data, tipo, v] of r.mv) {
+      const [c, s] = classe(tipo);
+      const m = Number(data.slice(5, 7));
+      if (Number(data.slice(0, 4)) !== ano || m > fim) continue;
+      if (c === "dot") { T.dot += s * v; continue; }
+      if (c === "emp") T.empAno += s * v;
+      if (fora || m < ini) continue;
+      const x = s * v;
+      if (c === "emp") { e += x; mes[m - 1].emp += x; mexe = true; }
+      else if (c === "liq") { l += x; mes[m - 1].liq += x; mexe = true; }
+      else if (c === "pag" || c === "ret") { p += x; mes[m - 1].pag += x; if (c === "ret") T.ret += x; mexe = true; }
+      else if (c === "rp") { rp += x; mexe = true; }
+    }
+    if (!mexe) continue;
+    T.emp += e; T.liq += l; T.pag += p; T.rp += rp;
+    if (e || l || p) {
+      const ugS = ugInfo(r.ug).s;
+      add(G.ug, ugS, e, l, p);
+      add(G.fn, r.fn, e, l, p);
+      add(G.fo, S.ug === "as" ? fonteGrupoAS(r.fo) : r.fo, e, l, p);
+      add(G.ac, r.ac, e, l, p);
+      const nomeCred = r.pf && S.ocultar ? `Pessoa física (${r.doc})` : (r.cr || "—");
+      add(G.cr, nomeCred + "\u0001" + r.doc, e, l, p, { nome: nomeCred });
+    }
+    if (r.n != null) {
+      const k = `${r.ug}|${r.n}|${r.emi}`;
+      let x = emp.get(k);
+      if (!x) { x = { k, r, emp: 0, liq: 0, pag: 0, rp: 0, rps: false }; emp.set(k, x); }
+      x.emp += e; x.liq += l; x.pag += p + rp;
+      if (rp) x.rps = true;
+    }
+  }
+  T.pagos = T.pag; // pago = pagamentos + retenções − estornos
+  return { T, G, mes, emp };
+}
+function rowsVisao() { return linhasConsulta().filter(r => noEscopo(r) && passaFiltros(r)); }
+function calcVisao() { return calcular(rowsVisao(), { ano: Q.ano, ini: Q.ini, fim: Q.fim, intra: S.intra }); }
+
+/* ================= Coletas: hora e variação ================= */
+function assinatura() { return [Q.ano, Q.ini, Q.fim, S.ug, S.at, S.fn, S.uo, S.fo, S.ac, S.intra, S.pf08].join("|"); }
+let VAR = null;
+function registrarColeta() {
+  if (!Q) return;
+  const ls = lotesDaConsulta();
+  if (ls.some(l => l.st !== "ok")) return;
+  const { T } = calcVisao();
+  const sig = assinatura();
+  const todas = lsGet("pd:coletas", {});
+  const ant = todas[sig];
+  const mudou = !ant || Object.keys(T).some(k => T[k] !== ant.T[k]);
+  if (mudou) {
+    // houve mudança: guarda a diferença em relação à coleta anterior
+    VAR = ant ? { t: ant.t, d: Object.fromEntries(Object.keys(T).map(k => [k, T[k] - (ant.T[k] || 0)])) } : null;
+    todas[sig] = { t: Date.now(), T, v: VAR };
+  } else {
+    VAR = ant.v || null; // sem mudança: mostra a última variação conhecida
+  }
+  const chaves = Object.keys(todas); if (chaves.length > 60) delete todas[chaves[0]];
+  lsSet("pd:coletas", todas);
+  renderCards();
+}
+
+/* ================= Renderização ================= */
+let ULT = null;
+function render() {
+  gravarURL(); marcarAtalho();
+  if (!Q) return;
+  ULT = calcVisao();
+  const nomeVisao = S.at ? ATALHOS[S.at].nome : (S.ug === "todas" ? "Todos os órgãos" : ugInfo(Number(S.ug)).n);
+  const filtros = [S.fn && "função " + S.fn, S.uo && "unidade " + S.uo, S.fo && "fonte " + S.fo, S.ac && "ação " + S.ac].filter(Boolean);
+  $("visao").innerHTML = `<b>${esc(nomeVisao)}</b> · ${Q.ini === Q.fim ? esc(MESES_L[Q.ini - 1]) : esc(MESES_L[Q.ini - 1] + " a " + MESES_L[Q.fim - 1])} de ${Q.ano}${filtros.length ? " · " + esc(filtros.join(" · ")) : ""}${S.intra ? " · com intraorçamentárias" : ""}`;
+  renderCards(); renderGraficos(); renderTabela(); renderPrintHead();
+}
+function horaColeta() { let t = 0; for (const l of lotesDaConsulta()) if (l.at > t) t = l.at; return t; }
+function renderCards() {
+  if (!ULT) return;
+  const T = ULT.T;
+  const aPagar = T.liq - T.pagos;
+  const h = horaColeta();
+  const dv = k => {
+    if (!VAR || !VAR.d || !VAR.d[k]) return `<div class="d">sem variação desde a coleta anterior</div>`;
+    const v = VAR.d[k];
+    return `<div class="d ${v > 0 ? "up" : "dn"}">${v > 0 ? "+" : "−"}${esc(brl(Math.abs(v)))} desde ${esc(dataHora(VAR.t))}</div>`;
+  };
+  const cards = [
+    { c: "dot", t: "Dotação atualizada", v: T.dot, s: `${pct(T.empAno, T.dot)} empenhado em ${Q.ano} (jan–${MESES[Q.fim - 1].toLowerCase()})`, k: "dot" },
+    { c: "emp", t: "Empenhado", v: T.emp, s: "reservado no período", k: "emp" },
+    { c: "liq", t: "Liquidado", v: T.liq, s: "entregue e conferido", k: "liq" },
+    { c: "pag", t: "Pago", v: T.pagos, s: `inclui ${brl(T.ret)} de retenções`, k: "pagos" },
+    { c: "ap", t: "A pagar", v: aPagar, s: "liquidado − pago", k: null },
+    { c: "rp", t: "Restos a pagar pagos", v: T.rp, s: "empenhos de anos anteriores", k: "rp" }
+  ];
+  $("cards").innerHTML = cards.map(x => `<div class="card c-${x.c}"><div class="t">${x.t}</div><div class="v">${esc(brl(x.v))}</div><div class="s">${esc(x.s)}</div>${x.k ? dv(x.k) : ""}<div class="s">atualizado às ${esc(hhmm(h))}</div></div>`).join("");
+}
+function cor(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+const GRAFS = [
+  { id: "gUG", t: "Por órgão (unidade gestora)", g: "ug", n: 30 },
+  { id: "gFn", t: "Por função de governo", g: "fn", n: 30 },
+  { id: "gFo", t: "Por fonte de recurso (10 maiores)", g: "fo", n: 10 },
+  { id: "gMes", t: "Evolução mês a mês", g: "mes" },
+  { id: "gAc", t: "Por ação (12 maiores)", g: "ac", n: 12 },
+  { id: "gCr", t: "10 maiores credores (pelo valor pago)", g: "cr", n: 10, so: "pag" }
+];
+function montarGraficos() {
+  $("graficos").innerHTML = GRAFS.map(g => `<article class="gbox"><div class="ghead"><h2>${esc(g.t)}</h2><button type="button" data-vt="${g.id}" aria-expanded="false">Ver tabela</button></div>
+    <div class="gcanvas" id="${g.id}w">${window.Chart ? `<canvas id="${g.id}" aria-label="${esc(g.t)}" role="img"></canvas>` : `<p class="semchart">Os gráficos não carregaram (sem internet para a biblioteca de gráficos). Use "Ver tabela".</p>`}</div>
+    <div class="gtab" id="${g.id}t" hidden></div></article>`).join("");
+  $("graficos").addEventListener("click", e => {
+    const id = e.target.dataset?.vt; if (!id) return;
+    const t = $(id + "t"); t.hidden = !t.hidden;
+    e.target.textContent = t.hidden ? "Ver tabela" : "Esconder tabela";
+    e.target.setAttribute("aria-expanded", String(!t.hidden));
+  });
+}
+function serieGrupo(g) {
+  if (g.g === "mes") {
+    const labs = [], d = [];
+    for (let m = Q.ini; m <= Q.fim; m++) { labs.push(MESES[m - 1]); d.push(ULT.mes[m - 1]); }
+    return { labs, itens: d, todos: d.map((x, i) => ({ k: labs[i], ...x })) };
+  }
+  const chave = g.so || "emp";
+  const todos = [...ULT.G[g.g].values()].sort((a, b) => (b[chave] - a[chave]) || (b.pag - a.pag));
+  const itens = todos.filter(x => x.emp || x.liq || x.pag).slice(0, g.n);
+  return { labs: itens.map(x => curto(x.nome || x.k, 38)), itens, todos };
+}
+function renderGraficos() {
+  const cE = cor("--emp"), cL = cor("--liq"), cP = cor("--pag"), cT = cor("--mut"), cG = cor("--line");
+  for (const g of GRAFS) {
+    const { labs, itens, todos } = serieGrupo(g);
+    const nome = x => x.nome || x.k;
+    $(g.id + "t").innerHTML = `<table><thead><tr><th>${g.g === "mes" ? "Mês" : "Item"}</th>${g.so ? "" : '<th class="num">Empenhado</th><th class="num">Liquidado</th>'}<th class="num">Pago</th></tr></thead><tbody>${todos.map(x => `<tr><td>${esc(nome(x))}</td>${g.so ? "" : `<td class="num">${esc(brl(x.emp))}</td><td class="num">${esc(brl(x.liq))}</td>`}<td class="num">${esc(brl(x.pag))}</td></tr>`).join("") || '<tr><td colspan="4">Sem dados.</td></tr>'}</tbody></table>`;
+    if (!window.Chart) continue;
+    const horiz = g.g !== "mes";
+    const w = $(g.id + "w");
+    w.style.height = horiz ? Math.max(220, labs.length * (g.so ? 28 : 44) + 60) + "px" : "320px";
+    const ds = g.so ? [{ label: "Pago", data: itens.map(x => x.pag / 100), backgroundColor: cP }]
+      : [{ label: "Empenhado", data: itens.map(x => x.emp / 100), backgroundColor: cE },
+         { label: "Liquidado", data: itens.map(x => x.liq / 100), backgroundColor: cL },
+         { label: "Pago", data: itens.map(x => x.pag / 100), backgroundColor: cP }];
+    const eixoValor = { ticks: { color: cT, callback: v => "R$ " + fmtCompact.format(v) }, grid: { color: cG } };
+    const eixoRot = { ticks: { color: cT, autoSkip: false }, grid: { display: false } };
+    const cfg = {
+      type: "bar",
+      data: { labels: labs, datasets: ds },
+      options: {
+        indexAxis: horiz ? "y" : "x", responsive: true, maintainAspectRatio: false, animation: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { title: it => (it[0] && (nome(itens[it[0].dataIndex]) || it[0].label)) || "", label: c => `${c.dataset.label}: ${fmtBRL.format(c.raw)}` } } },
+        scales: horiz ? { x: eixoValor, y: eixoRot } : { x: eixoRot, y: eixoValor }
+      }
+    };
+    try {
+      if (CH[g.id]) { CH[g.id].data = cfg.data; CH[g.id].options = cfg.options; CH[g.id].update("none"); }
+      else CH[g.id] = new Chart($(g.id), cfg);
+    } catch (e) { logErro("Gráfico " + g.t + ": " + e.message); }
+  }
+}
+function linhasTabela() {
+  const q = sem($("busca").value);
+  const out = [];
+  for (const x of ULT.emp.values()) {
+    if (!x.emp && !x.liq && !x.pag) continue;
+    const r = x.r;
+    const cred = r.pf && S.ocultar ? `Pessoa física (${r.doc})` : (r.cr || "—");
+    if (q && !sem(`${r.n} ${cred} ${r.obj} ${r.pf ? "" : r.doc}`).includes(q)) continue;
+    out.push({ x, num: r.n, emi: r.emi, ugS: ugInfo(r.ug).s, cred, fn: r.fn, fo: r.fo, emp: x.emp, liq: x.liq, pag: x.pag });
+  }
+  const { k, d } = ordem;
+  out.sort((a, b) => {
+    const va = a[k], vb = b[k];
+    if (typeof va === "number" && typeof vb === "number") return (va - vb) * d;
+    return String(va ?? "").localeCompare(String(vb ?? ""), "pt-BR", { numeric: true }) * d;
+  });
+  return out;
+}
+let TAB = [];
+function renderTabela() {
+  TAB = linhasTabela();
+  const cab = ["Empenho", "Emissão", "Órgão", "Credor", "Objeto", "Função", "Fonte", "Empenhado", "Liquidado", "Pago"];
+  $("tEmp").tBodies[0].innerHTML = TAB.slice(0, limite).map((t, i) => {
+    const r = t.x.r;
+    const cel = [esc(t.num) + (t.x.rps ? '<span class="tag">RP</span>' : ""), esc(fmtData(t.emi)), esc(t.ugS), esc(t.cred), esc(curto(r.obj, 90)), esc(curto(t.fn, 30)), esc(curto(t.fo, 30)),
+      esc(brl(t.emp)), esc(brl(t.liq)), esc(brl(t.pag))];
+    return `<tr data-i="${i}" tabindex="0">${cel.map((c, j) => `<td data-l="${cab[j]}"${j >= 7 ? ' class="num"' : ""}>${c}</td>`).join("")}</tr>`;
+  }).join("") || `<tr><td colspan="10">${Q && Q.fim_ ? "Nenhum empenho com movimento no período." : "Carregando…"}</td></tr>`;
+  const soma = TAB.reduce((s, t) => (s.e += t.emp, s.l += t.liq, s.p += t.pag, s), { e: 0, l: 0, p: 0 });
+  $("tInfo").textContent = `Mostrando ${Math.min(limite, TAB.length).toLocaleString("pt-BR")} de ${TAB.length.toLocaleString("pt-BR")} empenhos · soma: empenhado ${brl(soma.e)}, liquidado ${brl(soma.l)}, pago ${brl(soma.p)}`;
+  $("btnMais").hidden = TAB.length <= limite;
+}
+function abrirDetalhe(i) {
+  const t = TAB[i]; if (!t) return;
+  const r = t.x.r;
+  // todos os movimentos do empenho em todos os lotes carregados
+  const mv = [];
+  for (const l of lotesDaConsulta()) if (l.rows) for (const o of l.rows) if (o.ug === r.ug && o.n === r.n && o.emi === r.emi) mv.push(...o.mv);
+  const vistos = new Set();
+  const lista = mv.filter(m => { const k = m.join("|"); if (vistos.has(k)) return false; vistos.add(k); return true; }).sort((a, b) => a[0].localeCompare(b[0]));
+  $("dlgT").textContent = `Empenho ${r.n} · ${ugInfo(r.ug).n}`;
+  const campos = [["Emissão", fmtData(r.emi)], ["Credor", t.cred], ["CPF/CNPJ", r.doc || "—"], ["Objeto", r.obj || "—"], ["Unidade orçamentária", r.uo], ["Função", r.fn], ["Subfunção", r.sf || "—"], ["Programa", r.pg || "—"], ["Ação", r.ac], ["Natureza (elemento)", r.el || "—"], ["Modalidade", r.mod != null ? String(r.mod) + (r.mod === 91 ? " (intraorçamentária)" : "") : "—"], ["Fonte", r.fo]];
+  $("dlgB").innerHTML = `<dl>${campos.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+    <h3 style="font-size:16px;margin-bottom:6px">Movimentos (janeiro a ${esc(MESES_L[Q.fim - 1])} de ${Q.ano})</h3>
+    <div class="scroll"><table><thead><tr><th>Data</th><th>Tipo</th><th>Entra em</th><th class="num">Valor</th></tr></thead><tbody>${lista.map(([d, tp, v]) => `<tr><td>${esc(fmtData(d))}</td><td>${esc(tp)}</td><td>${esc(NOME_CLASSE[classe(tp)[0]])}</td><td class="num">${esc(brl(v))}</td></tr>`).join("") || '<tr><td colspan="4">Sem movimentos.</td></tr>'}</tbody></table></div>`;
+  try { $("dlg").showModal(); } catch { $("dlg").setAttribute("open", ""); }
+}
+function renderPrintHead() {
+  const nomeVisao = S.at ? ATALHOS[S.at].nome : $("fUG").selectedOptions[0]?.textContent || "";
+  $("printHead").textContent = `Visão: ${nomeVisao} · Período: ${MESES_L[Q.ini - 1]} a ${MESES_L[Q.fim - 1]} de ${Q.ano} · Filtros: ${[S.fn, S.uo, S.fo, S.ac].filter(Boolean).join("; ") || "nenhum"} · ${S.intra ? "com" : "sem"} intraorçamentárias · Dados coletados em ${dataHora(horaColeta())} · Impresso em ${dataHora(Date.now())}`;
+}
+
+/* ================= Exportação ================= */
+const num = c => ((c || 0) / 100).toFixed(2).replace(".", ",");
+const csvCel = v => { const s = String(v ?? ""); return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+function baixarArquivo(nome, conteudo, tipo) {
+  try {
+    const b = new Blob([conteudo], { type: tipo });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) { logErro("Download: " + e.message); }
+}
+function cabecalhoCSV() {
+  return [["Despesas do Município de Araripina/PE — painel independente; fonte: Portal da Transparência (e-Pública)"],
+    ["Visão", S.at ? ATALHOS[S.at].nome : $("fUG").selectedOptions[0]?.textContent],
+    ["Período", `${MESES[Q.ini - 1]}–${MESES[Q.fim - 1]}/${Q.ano}`],
+    ["Filtros", [S.fn, S.uo, S.fo, S.ac].filter(Boolean).join(" | ") || "nenhum"],
+    ["Intraorçamentárias", S.intra ? "incluídas" : "excluídas"],
+    ["Coleta", dataHora(horaColeta())], []];
+}
+function exportarCSV() {
+  if (!Q) return;
+  const linhas = cabecalhoCSV();
+  linhas.push(["Empenho", "Emissão", "UG", "Credor", "CPF/CNPJ", "Objeto", "Função", "Subfunção", "Ação", "Fonte", "Modalidade", "Restos a pagar", "Empenhado", "Liquidado", "Pago"]);
+  for (const t of linhasTabela()) { const r = t.x.r; linhas.push([t.num, fmtData(t.emi), ugInfo(r.ug).n, t.cred, r.doc, r.obj, r.fn, r.sf, r.ac, r.fo, r.mod ?? "", t.x.rps ? "sim" : "", num(t.emp), num(t.liq), num(t.pag)]); }
+  baixarArquivo(`empenhos-araripina-${Q.ano}-${pad2(Q.ini)}-${pad2(Q.fim)}.csv`, "\uFEFF" + linhas.map(l => l.map(csvCel).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+}
+function exportarResumo() {
+  if (!Q || !ULT) return;
+  const T = ULT.T;
+  const linhas = cabecalhoCSV();
+  linhas.push(["Totais"], ["Dotação atualizada", num(T.dot)], ["Empenhado", num(T.emp)], ["Liquidado", num(T.liq)], ["Pago", num(T.pagos)], ["Retenções (dentro do pago)", num(T.ret)], ["A pagar", num(T.liq - T.pagos)], ["Restos a pagar pagos", num(T.rp)], []);
+  for (const g of GRAFS) {
+    linhas.push([g.t]); linhas.push(["Item", "Empenhado", "Liquidado", "Pago"]);
+    for (const x of serieGrupo(g).todos) linhas.push([x.nome || x.k, num(x.emp), num(x.liq), num(x.pag)]);
+    linhas.push([]);
+  }
+  baixarArquivo(`resumo-araripina-${Q.ano}-${pad2(Q.ini)}-${pad2(Q.fim)}.csv`, "\uFEFF" + linhas.map(l => l.map(csvCel).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+}
+
+/* ================= Siconfi ================= */
+const ehFuncao = new Map(Object.entries(FUNCOES).map(([c, n]) => [sem(n), Number(c)]));
+let CTRL_SIC = null;
+async function compararSiconfi() {
+  const ano = Number($("sAno").value), bim = Number($("sBim").value), mf = bim * 2;
+  CTRL_SIC?.abort(); const ctrl = CTRL_SIC = new AbortController();
+  const st = $("sicStatus");
+  $("tSic").innerHTML = "";
+  st.textContent = "Buscando o RREO no Siconfi…";
+  let itens;
+  try {
+    const u = `${SICONFI}?an_exercicio=${ano}&nr_periodo=${bim}&co_tipo_demonstrativo=RREO&no_anexo=${encodeURIComponent("RREO-Anexo 02")}&id_ente=${IBGE}`;
+    itens = (await baixar(u, ctrl.signal)).json.items || [];
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    st.textContent = `Não foi possível consultar o Siconfi (${e.message}). Tente de novo mais tarde.`; return;
+  }
+  if (!itens.length) { st.textContent = `O RREO do ${bim}º bimestre de ${ano} ainda não está publicado no Siconfi.`; return; }
+  st.textContent = `RREO encontrado. Carregando os dados do portal de janeiro a ${MESES_L[mf - 1]}/${ano}, de todos os órgãos…`;
+  const estat = { bytes: 0 };
+  const chaves = await carregar({ ano, ugs: UGS.map(u => u.c), mf, modo: config().modo, conc: config().conc, signal: ctrl.signal, estat,
+    aoLote: () => { const ls = chaves0().map(k => LOTES.get(k)); st.textContent = `Carregando os dados do portal… ${ls.filter(l => l && l.st === "ok").length} de ${ls.length} partes.`; } });
+  function chaves0() { return planejar(ano, UGS.map(u => u.c), mf, config().modo).map(p => p.chave); }
+  if (ctrl.signal.aborted) return;
+  const ls = chaves.map(k => LOTES.get(k));
+  const falhas = ls.filter(l => l.st !== "ok").length;
+  const rows = []; for (const l of ls) if (l.rows) for (const r of l.rows) rows.push(r);
+  // RREO: valores por função (linhas "exceto intra")
+  const col = c => { const t = sem(c); return /dotacao atualizada/.test(t) ? "dot" : /empenhadas ate o bimestre/.test(t) ? "emp" : /liquidadas ate o bimestre/.test(t) ? "liq" : null; };
+  const R = new Map(); let total = null; const sub08 = new Map(); let em08 = false; const ordem08 = [];
+  let colAtual = null;
+  for (const it of itens) {
+    const c = col(it.coluna); if (!c) continue;
+    if (c !== colAtual) { colAtual = c; em08 = false; }
+    const conta = sem(it.conta);
+    if (/^despesas \(exceto intra/.test(conta)) { total = total || {}; total[c] = Math.round(Number(it.valor) * 100); continue; }
+    if (!sem(it.rotulo).includes("exceto intra")) continue;
+    const fc = ehFuncao.get(conta);
+    if (fc != null) { const o = R.get(fc) || {}; o[c] = Math.round(Number(it.valor) * 100); R.set(fc, o); em08 = fc === 8; continue; }
+    if (em08) {
+      const nome = String(it.conta).replace(/^FU\d+\s*-\s*/i, "").trim();
+      const o = sub08.get(nome) || {}; o[c] = Math.round(Number(it.valor) * 100); sub08.set(nome, o);
+      if (!ordem08.includes(nome)) ordem08.push(nome);
+    }
+  }
+  // Portal: acumulado jan..fim do bimestre, sem intra; dotação sem filtro de modalidade
+  const P = new Map(); const P08 = new Map(); const Ptot = { dot: 0, emp: 0, liq: 0 };
+  for (const r of rows) {
+    for (const [data, tipo, v] of r.mv) {
+      if (Number(data.slice(0, 4)) !== ano || Number(data.slice(5, 7)) > mf) continue;
+      const [c, s] = classe(tipo);
+      if (c !== "dot" && c !== "emp" && c !== "liq") continue;
+      if (c !== "dot" && r.mod === 91) continue;
+      const o = P.get(r.fc) || { dot: 0, emp: 0, liq: 0 }; o[c] += s * v; P.set(r.fc, o);
+      Ptot[c] += s * v;
+      if (r.fc === 8) { const k = r.sf || "Sem subfunção"; const q = P08.get(k) || { dot: 0, emp: 0, liq: 0 }; q[c] += s * v; P08.set(k, q); }
+    }
+  }
+  const dif = (a, b) => {
+    if (a == null) return `<td class="num">—</td><td class="num">—</td>`;
+    const d = b - a; const p = a ? d / a * 100 : (d ? 100 : 0);
+    return `<td class="num${Math.abs(p) > 1 ? " alto" : ""}">${esc(brl(d))}</td><td class="num${Math.abs(p) > 1 ? " alto" : ""}">${p.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%</td>`;
+  };
+  const linha = (nome, rr, pp, cls = "") => `<tr class="${cls}"><td>${esc(nome)}</td>${["dot", "emp", "liq"].map(c => `<td class="num">${rr && rr[c] != null ? esc(brl(rr[c])) : "—"}</td><td class="num">${esc(brl(pp ? pp[c] : 0))}</td>${dif(rr ? rr[c] : null, pp ? pp[c] : 0)}`).join("")}</tr>`;
+  const fcs = [...new Set([...R.keys(), ...[...P.keys()].filter(k => k != null)])].sort((a, b) => a - b);
+  let html = `<thead><tr><th rowspan="2">Função</th><th colspan="4" class="num">Dotação atualizada</th><th colspan="4" class="num">Empenhado até o bimestre</th><th colspan="4" class="num">Liquidado até o bimestre</th></tr><tr>${"<th class='num'>RREO</th><th class='num'>Portal</th><th class='num'>Diferença</th><th class='num'>%</th>".repeat(3)}</tr></thead><tbody>`;
+  for (const fc of fcs) {
+    html += linha(`${pad2(fc)} · ${FUNCOES[fc] || "Função " + fc}`, R.get(fc), P.get(fc), fc === 8 ? "dest" : "");
+    if (fc === 8) {
+      const usados = new Set();
+      for (const nome of ordem08) {
+        if (sem(nome) === "demais subfuncoes") continue;
+        const k = [...P08.keys()].find(x => sem(x) === sem(nome)); if (k) usados.add(k);
+        html += linha(nome, sub08.get(nome), k ? P08.get(k) : null, "sub");
+      }
+      const demais = { dot: 0, emp: 0, liq: 0 };
+      for (const [k, v] of P08) if (!usados.has(k)) { demais.dot += v.dot; demais.emp += v.emp; demais.liq += v.liq; }
+      const rd = [...sub08.entries()].find(([n]) => sem(n) === "demais subfuncoes");
+      if (rd || demais.emp || demais.dot) html += linha("Demais subfunções", rd ? rd[1] : null, demais, "sub");
+    }
+  }
+  html += linha("Total (exceto intraorçamentárias)", total, Ptot, "") + "</tbody>";
+  $("tSic").innerHTML = html;
+  st.textContent = `Comparação do ${bim}º bimestre de ${ano} (janeiro a ${MESES_L[mf - 1]}).` + (falhas ? ` Atenção: ${falhas} parte(s) do portal não carregaram, então os valores do portal estão incompletos.` : "");
+}
+
+/* ================= Área técnica ================= */
+function totaisSimples(rows, ano, ini, fim, intra) {
+  const { T } = calcular(rows, { ano, ini, fim, intra });
+  return { dotacao: T.dot, empenhado: T.emp, liquidado: T.liq, pago: T.pagos, retencoes: T.ret, restos_pagos: T.rp };
+}
+async function teste41() {
+  const ug = Number($("dUG").value), mf = Number($("dMes").value), ano = Number($("fAno").value);
+  const out = $("res41");
+  out.innerHTML = "<p>Baixando… (não usa os dados guardados)</p>";
+  const ctrl = new AbortController();
+  try {
+    const mensais = [];
+    const tarefas = [];
+    for (let m = 1; m <= mf; m++) tarefas.push(async () => { const { json } = await baixar(urlLote(ug, ano, m, m), ctrl.signal); mensais[m] = (json.registros || []).map(r => normalizar(r, ug)); });
+    let anual;
+    tarefas.push(async () => { const { json } = await baixar(urlLote(ug, ano, 1, mf), ctrl.signal); anual = (json.registros || []).map(r => normalizar(r, ug)); });
+    let falhou = null;
+    await filaParalela(tarefas.map(t => () => t().catch(e => { falhou = e; })), config().conc, ctrl.signal);
+    if (falhou) throw falhou;
+    const soma = mensais.flat().filter(Boolean);
+    const a = totaisSimples(soma, ano, 1, mf, true), b = totaisSimples(anual, ano, 1, mf, true);
+    const nmA = soma.reduce((s, r) => s + r.mv.length, 0), nmB = anual.reduce((s, r) => s + r.mv.length, 0);
+    const bate = Object.keys(a).every(k => a[k] === b[k]);
+    out.innerHTML = `<p class="${bate ? "ok" : "ruim"}">${bate ? "✓ Bate centavo a centavo. Os lotes mensais podem ser usados." : "✗ Não bate. Em Configurações, troque para “1 lote por órgão com o período inteiro”."}</p>
+      <table><thead><tr><th>Total (com intra)</th><th class="num">Soma dos ${mf} lotes mensais</th><th class="num">1 chamada jan–${MESES[mf - 1].toLowerCase()}</th><th class="num">Diferença</th></tr></thead><tbody>
+      ${Object.keys(a).map(k => `<tr><td>${k}</td><td class="num">${esc(brl(a[k]))}</td><td class="num">${esc(brl(b[k]))}</td><td class="num ${a[k] === b[k] ? "ok" : "ruim"}">${esc(brl(a[k] - b[k]))}</td></tr>`).join("")}
+      <tr><td>registros / movimentos</td><td class="num">${soma.length} / ${nmA}</td><td class="num">${anual.length} / ${nmB}</td><td></td></tr></tbody></table>`;
+    if (!bate) { $("cModo").value = "anual"; salvarCfg(); }
+  } catch (e) { out.innerHTML = `<p class="ruim">Falhou: ${esc(e.message)}</p>`; }
+}
+function listarTipos() {
+  const m = new Map();
+  for (const l of LOTES.values()) if (l.rows) for (const r of l.rows) for (const [, tp, v] of r.mv) { const o = m.get(tp) || { n: 0, v: 0 }; o.n++; o.v += v; m.set(tp, o); }
+  if (!m.size) { $("resTipos").innerHTML = "<p>Nenhum dado carregado ainda. Faça uma consulta primeiro.</p>"; return; }
+  $("resTipos").innerHTML = `<table><thead><tr><th>Tipo de movimento (como vem do portal)</th><th>Entra em</th><th>Sinal</th><th class="num">Quantidade</th><th class="num">Soma</th></tr></thead><tbody>${[...m.entries()].sort((a, b) => b[1].n - a[1].n).map(([tp, o]) => { const [c, s] = classe(tp); return `<tr><td>${esc(tp)}</td><td class="${c === "?" ? "ruim" : ""}">${esc(NOME_CLASSE[c])}</td><td>${s > 0 ? "+" : s < 0 ? "−" : ""}</td><td class="num">${o.n.toLocaleString("pt-BR")}</td><td class="num">${esc(brl(o.v))}</td></tr>`; }).join("")}</tbody></table>`;
+}
+async function varrerUGs() {
+  const ano = Number($("fAno").value);
+  const out = $("resUGs"); out.innerHTML = "<p>Procurando códigos de 0 a 40…</p>";
+  const achados = []; const ctrl = new AbortController();
+  const tarefas = [];
+  for (let c = 0; c <= 40; c++) tarefas.push(async () => {
+    try {
+      const { json, bytes } = await baixar(urlLote(c, ano, 1, 1), ctrl.signal);
+      const regs = json.registros || [];
+      if (regs.length) {
+        const uos = new Map(); for (const r of regs.map(x => normalizar(x, c))) uos.set(r.uo, (uos.get(r.uo) || 0) + 1);
+        achados.push({ c, n: regs.length, bytes, uos: [...uos.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]) });
+      }
+    } catch (e) { achados.push({ c, erro: e.message }); }
+    out.innerHTML = `<p>Procurando… ${achados.length} resposta(s) com dados ou erro até agora.</p>`;
+  });
+  await filaParalela(tarefas, config().conc, ctrl.signal);
+  achados.sort((a, b) => a.c - b.c);
+  const novos = achados.filter(a => !a.erro && !UGS.some(u => u.c === a.c));
+  const sumidos = UGS.filter(u => !achados.some(a => a.c === u.c && !a.erro));
+  out.innerHTML = `<table><thead><tr><th>Código</th><th>Nome no painel</th><th class="num">Registros em jan</th><th>Principais unidades orçamentárias</th></tr></thead><tbody>${achados.map(a => `<tr><td>${a.c}</td><td>${esc(UGS.find(u => u.c === a.c)?.n || "(nova)")}</td><td class="num">${a.erro ? `<span class="ruim">erro: ${esc(a.erro)}</span>` : a.n}</td><td>${esc((a.uos || []).join("; "))}</td></tr>`).join("")}</tbody></table>
+    <p>${novos.length ? `Códigos com dados que o painel ainda não usa: ${novos.map(a => a.c).join(", ")}.` : "Nenhum código novo encontrado."} ${sumidos.length ? `Códigos do painel sem dados em janeiro: ${sumidos.map(u => u.c).join(", ")}.` : ""}</p>
+    ${novos.length ? `<button class="btn" type="button" id="btnUsarUGs">Incluir os códigos novos no painel</button>` : ""}`;
+  $("btnUsarUGs")?.addEventListener("click", () => {
+    UGS = [...UGS, ...novos.map(a => ({ c: a.c, s: "UG " + a.c, n: `UG ${a.c} – ${a.uos[0] || "sem nome"}` }))].sort((a, b) => a.c - b.c);
+    lsSet("pd:ugs", UGS); montarControles(); $("btnUsarUGs").replaceWith(document.createTextNode("Incluídos. Faça a consulta de novo."));
+  });
+}
+async function conferirMunicipio() {
+  const ano = Number($("fAno").value), m = Number($("dMesMun").value);
+  const out = $("resUGs"); out.innerHTML = "<p>Baixando cada órgão e o município inteiro (pode passar de 5 MB)…</p>";
+  const ctrl = new AbortController();
+  try {
+    const partes = []; let mun;
+    const tarefas = UGS.map(u => async () => { const { json } = await baixar(urlLote(u.c, ano, m, m), ctrl.signal); partes.push(...(json.registros || []).map(r => normalizar(r, u.c))); });
+    tarefas.push(async () => { const { json } = await baixar(urlLote(null, ano, m, m), ctrl.signal); mun = (json.registros || []).map(r => normalizar(r, 0)); });
+    let falhou; await filaParalela(tarefas.map(t => () => t().catch(e => { falhou = e; })), config().conc, ctrl.signal);
+    if (falhou) throw falhou;
+    const a = totaisSimples(partes, ano, m, m, true), b = totaisSimples(mun, ano, m, m, true);
+    const bate = Object.keys(a).every(k => a[k] === b[k]);
+    out.innerHTML = `<p class="${bate ? "ok" : "ruim"}">${bate ? "✓ A soma dos órgãos bate com o município inteiro: a lista de UGs está completa." : "✗ Não bate: pode haver unidade gestora faltando. Use “Procurar unidades gestoras”."}</p><table><thead><tr><th>${MESES_L[m - 1]}/${ano} (com intra)</th><th class="num">Soma dos órgãos</th><th class="num">Sem código (município)</th><th class="num">Diferença</th></tr></thead><tbody>${Object.keys(a).map(k => `<tr><td>${k}</td><td class="num">${esc(brl(a[k]))}</td><td class="num">${esc(brl(b[k]))}</td><td class="num ${a[k] === b[k] ? "ok" : "ruim"}">${esc(brl(a[k] - b[k]))}</td></tr>`).join("")}</tbody></table>`;
+  } catch (e) { out.innerHTML = `<p class="ruim">Falhou: ${esc(e.message)}</p>`; }
+}
+async function gerarTotais() {
+  const ano = Number($("fAno").value), mes = Number($("fFim").value);
+  const out = $("resTotais"); out.innerHTML = "<p>Carregando todos os órgãos de janeiro até o mês final…</p>";
+  const ctrl = new AbortController();
+  const chaves = await carregar({ ano, ugs: UGS.map(u => u.c), mf: mes, modo: config().modo, conc: config().conc, signal: ctrl.signal });
+  const ls = chaves.map(k => LOTES.get(k));
+  if (ls.some(l => l.st !== "ok")) { out.innerHTML = `<p class="ruim">Algumas partes não carregaram. Tente de novo.</p>`; return; }
+  const rows = ls.flatMap(l => l.rows);
+  const conj = {
+    "ug4": rows.filter(r => r.ug === 4),
+    "ug2_funcao08": rows.filter(r => r.ug === 2 && r.fc === 8),
+    "municipio": rows
+  };
+  const res = { ano, mes, gerado_em: new Date().toISOString(), ugs: UGS.map(u => u.c), modo_lote: config().modo, conjuntos: {} };
+  for (const [nome, rs] of Object.entries(conj)) {
+    res.conjuntos[`${nome}|mes|sem_intra`] = totaisSimples(rs, ano, mes, mes, false);
+    res.conjuntos[`${nome}|ano|sem_intra`] = totaisSimples(rs, ano, 1, mes, false);
+    res.conjuntos[`${nome}|mes|com_intra`] = totaisSimples(rs, ano, mes, mes, true);
+    res.conjuntos[`${nome}|ano|com_intra`] = totaisSimples(rs, ano, 1, mes, true);
+  }
+  baixarArquivo("totais-painel.json", JSON.stringify(res, null, 2), "application/json");
+  const ks = Object.keys(res.conjuntos);
+  out.innerHTML = `<p class="ok">Arquivo totais-painel.json baixado (valores em centavos).</p><table><thead><tr><th>Conjunto</th><th class="num">Dotação</th><th class="num">Empenhado</th><th class="num">Liquidado</th><th class="num">Pago</th><th class="num">RP pagos</th></tr></thead><tbody>${ks.map(k => { const t = res.conjuntos[k]; return `<tr><td>${esc(k)}</td><td class="num">${esc(brl(t.dotacao))}</td><td class="num">${esc(brl(t.empenhado))}</td><td class="num">${esc(brl(t.liquidado))}</td><td class="num">${esc(brl(t.pago))}</td><td class="num">${esc(brl(t.restos_pagos))}</td></tr>`; }).join("")}</tbody></table>`;
+}
+async function medir() {
+  if (!Q) { $("resMedir").innerHTML = "<p>Faça uma consulta primeiro.</p>"; return; }
+  const out = $("resMedir"); const res = [];
+  const casos = [["1", false], ["6", false], ["1", true], ["6", true]];
+  for (const [c, cache] of casos) {
+    out.innerHTML = `<p>Medindo: ${c} ao mesmo tempo, ${cache ? "com" : "sem"} dados guardados…</p>`;
+    if (!cache) for (const k of Q.chaves) LOTES.delete(k);
+    else for (const k of Q.chaves) LOTES.delete(k); // força ler do IndexedDB
+    const estat = { bytes: 0 }; const t0 = performance.now();
+    await carregar({ ano: Q.ano, ugs: Q.ugs, mf: Q.fim, modo: Q.modo, forcar: !cache, conc: Number(c), signal: new AbortController().signal, estat });
+    res.push({ c, cache, s: (performance.now() - t0) / 1000, mb: estat.bytes / 1048576, rede: estat.rede, total: estat.total });
+  }
+  out.innerHTML = `<table><thead><tr><th>Consultas ao mesmo tempo</th><th>Dados guardados</th><th class="num">Tempo</th><th class="num">Baixado</th><th class="num">Partes pela internet</th></tr></thead><tbody>${res.map(r => `<tr><td>${r.c}</td><td>${r.cache ? "usados" : "ignorados"}</td><td class="num">${r.s.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} s</td><td class="num">${r.mb.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB</td><td class="num">${r.rede} de ${r.total}</td></tr>`).join("")}</tbody></table><p style="font-size:13px">Com dados guardados, o mês atual e o anterior são sempre buscados de novo.</p>`;
+  render();
+}
+async function infoCache() { const n = await Guarda.contar(); $("cacheInfo").textContent = n == null ? "Dados guardados: indisponível neste navegador (usando a memória)." : `Partes guardadas neste navegador: ${n}.`; }
+
+/* ================= Eventos ================= */
+function salvarCfg() { lsSet("pd:cfg", config()); programarAuto(); }
+let timerAuto = null;
+function programarAuto() {
+  clearInterval(timerAuto);
+  const min = config().auto;
+  if (min) timerAuto = setInterval(() => { if (!document.hidden) consultar(); }, min * 60000);
+}
+function mostrarAba(t) {
+  S.tab = t;
+  for (const b of document.querySelectorAll(".abas button")) b.setAttribute("aria-selected", String(b.dataset.tab === t));
+  for (const id of ["painel", "siconfi", "tec"]) $("aba-" + id).hidden = id !== t;
+  if (t === "tec") infoCache();
+  gravarURL();
+}
+document.querySelector(".abas").addEventListener("click", e => { const t = e.target.dataset?.tab; if (t) mostrarAba(t); });
+$("atalhos").addEventListener("click", e => {
+  const at = e.target.dataset?.at; if (!at) return;
+  S.at = at; S.ug = ATALHOS[at].ug; $("fUG").value = S.ug;
+  S.fn = S.uo = S.fo = S.ac = "";
+  marcarAtalho(); consultar();
+});
+$("fUG").addEventListener("change", () => { S.ug = $("fUG").value; S.at = S.ug === "todas" ? "mun" : S.ug === "exec" ? "exec" : S.ug === "as" ? "as" : ""; marcarAtalho(); });
+$("btnConsultar").addEventListener("click", () => consultar());
+$("btnRecarregar").addEventListener("click", () => { mostrarAba("painel"); consultar({ forcar: true }); });
+$("btnLimparCache").addEventListener("click", async () => { await Guarda.apagar(); infoCache(); });
+for (const [k, id] of [["fn", "fFn"], ["uo", "fUO"], ["fo", "fFo"], ["ac", "fAc"]]) $(id).addEventListener("change", () => { S[k] = $(id).value; limite = 50; preencherFiltros(); render(); });
+$("btnLimpar").addEventListener("click", () => { S.fn = S.uo = S.fo = S.ac = ""; preencherFiltros(); render(); });
+$("fIntra").addEventListener("change", () => { S.intra = !$("fIntra").checked; render(); });
+$("fPf08").addEventListener("change", () => { S.pf08 = $("fPf08").checked; preencherFiltros(); render(); });
+$("fOcultarPF").addEventListener("change", () => { S.ocultar = $("fOcultarPF").checked; render(); });
+$("busca").addEventListener("input", () => { limite = 50; renderTabela(); });
+$("btnMais").addEventListener("click", () => { limite += 100; renderTabela(); });
+$("tEmp").tHead.addEventListener("click", e => { const k = e.target.dataset?.k; if (!k) return; ordem = { k, d: ordem.k === k ? -ordem.d : (["emp", "liq", "pag"].includes(k) ? -1 : 1) }; renderTabela(); });
+$("tEmp").tBodies[0].addEventListener("click", e => { const tr = e.target.closest("tr[data-i]"); if (tr) abrirDetalhe(Number(tr.dataset.i)); });
+$("tEmp").tBodies[0].addEventListener("keydown", e => { if (e.key === "Enter") { const tr = e.target.closest("tr[data-i]"); if (tr) abrirDetalhe(Number(tr.dataset.i)); } });
+$("dlgX").addEventListener("click", () => { try { $("dlg").close(); } catch { $("dlg").removeAttribute("open"); } });
+$("btnCsv").addEventListener("click", exportarCSV);
+$("btnCsvRes").addEventListener("click", exportarResumo);
+$("btnPrint").addEventListener("click", () => { mostrarAba("painel"); renderPrintHead(); window.print(); });
+$("btnCopiar").addEventListener("click", async () => {
+  lerForm(); gravarURL();
+  const b = $("btnCopiar");
+  try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copiado!"; }
+  catch { b.textContent = "Copie o endereço do navegador"; }
+  setTimeout(() => b.textContent = "Copiar link", 2500);
+});
+$("btnSic").addEventListener("click", compararSiconfi);
+$("btnTeste41").addEventListener("click", teste41);
+$("btnTipos").addEventListener("click", listarTipos);
+$("btnVarrer").addEventListener("click", varrerUGs);
+$("btnConfMun").addEventListener("click", conferirMunicipio);
+$("btnTotais").addEventListener("click", gerarTotais);
+$("btnMedir").addEventListener("click", medir);
+for (const id of ["cConc", "cModo", "cAuto"]) $(id).addEventListener("change", salvarCfg);
+function aplicarTema(t) {
+  document.documentElement.dataset.theme = t;
+  $("btnTema").textContent = t === "dark" ? "Tema claro" : "Tema escuro";
+  if (ULT) renderGraficos();
+}
+$("btnTema").addEventListener("click", () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; lsSet("pd:tema", t); aplicarTema(t); });
+
+/* ================= Início ================= */
+lerURL();
+aplicarTema(lsGet("pd:tema", null) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+montarControles();
+montarGraficos();
+programarAuto();
+consultar();
+}
+</script>
+</body>
+</html>
