@@ -566,7 +566,7 @@ async function baixar(url, signal) {
       return { json: JSON.parse(new TextDecoder("utf-8").decode(buf)), bytes: buf.byteLength };
     } catch (e) {
       if (signal?.aborted) throw new DOMException("cancelado", "AbortError");
-      ultimo = esgotou ? new Error("tempo esgotado (30 s)") : e;
+      ultimo = esgotou ? new Error("tempo esgotado (30 s)") : (e instanceof TypeError ? new Error("o portal não respondeu — confira a internet; o portal só atende conexões do Brasil") : e);
       if (tent < 3) await espera([1000, 2000, 4000][tent], signal);
     } finally {
       clearTimeout(timer);
