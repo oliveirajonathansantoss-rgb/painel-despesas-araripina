@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste das fontes de dados de Dormentes</title>
+<style>
+body{font:16px/1.5 system-ui,"Segoe UI",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#13242e}
+h1{font-size:26px}
+.t{border:1px solid #dfe4e2;border-radius:10px;padding:12px 14px;margin:12px 0}
+.ok{color:#13895e;font-weight:700}.ruim{color:#b3261e;font-weight:700}.esp{color:#5b6b74}
+pre{background:#f6f7f4;padding:8px;border-radius:6px;font-size:12px;overflow:auto;max-height:180px;white-space:pre-wrap}
+button{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid #0b6e66;background:#0b6e66;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Teste das fontes de dados de Dormentes/PE</h1>
+<p>Esta página só testa se o navegador consegue ler cada fonte. Ela não guarda nada. Abra num computador no Brasil, espere os testes terminarem e mande um print desta tela.</p>
+<button id="b" type="button">Rodar os testes de novo</button>
+<div id="r"></div>
+<script>
+{
+const ano = new Date().getFullYear();
+const testes = [
+  { nome: "1. TCE-PE — lista de municípios (procura Dormentes)", url: "https://sistemas.tcepe.tc.br/DadosAbertos/Municipios!json?MUNICIPIO=Dormentes" },
+  { nome: "2. TCE-PE — unidades gestoras de Dormentes", url: null },
+  { nome: `3. TCE-PE — despesas de Dormentes em janeiro/${ano}`, url: null },
+  { nome: "4. Portal de Dormentes (transparenciamunicipal)", url: "https://transparencia.dormentes.pe.gov.br/app/pe/dormentes/1/despesas/despesas-gerais" },
+  { nome: "5. Siconfi (Tesouro) — RREO de Dormentes", url: `https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=${ano}&nr_periodo=1&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2605152` }
+];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+async function pegar(url) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), 30000);
+  try { const r = await fetch(url, { signal: c.signal }); const txt = await r.text(); return { ok: r.ok, status: r.status, txt }; }
+  catch (e) { return { ok: false, erro: e.name === "AbortError" ? "tempo esgotado (30 s)" : (e.message || String(e)) }; }
+  finally { clearTimeout(t); }
+}
+function lista(j) { if (Array.isArray(j)) return j; for (const k of ["resposta", "conteudo", "dados", "items", "registros"]) { const v = j && j[k]; if (Array.isArray(v)) return v; if (v && Array.isArray(v.conteudo)) return v.conteudo; } return null; }
+function mostrar(i, html) { document.getElementById("t" + i).querySelector(".s").innerHTML = html; }
+async function rodar() {
+  document.getElementById("r").innerHTML = testes.map((t, i) => `<div class="t" id="t${i}"><b>${esc(t.nome)}</b><div class="s esp">testando…</div></div>`).join("");
+  let codMun = null;
+  for (let i = 0; i < testes.length; i++) {
+    const t = testes[i];
+    if (i === 1 || i === 2) {
+      if (codMun == null) { mostrar(i, `<span class="ruim">Pulado: o código de Dormentes não foi encontrado no teste 1.</span>`); continue; }
+      t.url = i === 1 ? `https://sistemas.tcepe.tc.br/DadosAbertos/UnidadesJurisdicionadasMunicipais!json?CODIGOMUNICIPIOUNIDADEGESTORA=${codMun}&EXERCICIO=${ano}`
+                      : `https://sistemas.tcepe.tc.br/DadosAbertos/DespesasMunicipais!json?CODIGO_MUNICIPIO=${codMun}&ANOREFERENCIA=${ano}&MESREFERENCIA=1`;
+    }
+    const r = await pegar(t.url);
+    if (!r.ok) { mostrar(i, `<span class="ruim">Não conseguiu ler: ${esc(r.erro || "HTTP " + r.status)}</span>`); continue; }
+    let j = null; try { j = JSON.parse(r.txt); } catch {}
+    const l = j ? lista(j) : null;
+    if (i === 0 && l) { const d = l.find(x => /dormentes/i.test(x.MUNICIPIO || "")); codMun = d ? d.CODIGO : null; }
+    if (i === 3) { mostrar(i, `<span class="ok">Leu a página (${r.txt.length.toLocaleString("pt-BR")} caracteres).</span>`); continue; }
+    mostrar(i, l ? `<span class="ok">Funcionou: ${l.length.toLocaleString("pt-BR")} registro(s).</span>${i === 0 ? ` Código de Dormentes no TCE: <b>${esc(codMun ?? "não encontrado")}</b>.` : ""}<pre>${esc(JSON.stringify(l.slice(0, 2), null, 1))}</pre>`
+                 : `<span class="ok">Respondeu</span>, mas em formato inesperado:<pre>${esc(r.txt.slice(0, 600))}</pre>`);
+  }
+}
+document.getElementById("b").addEventListener("click", rodar);
+rodar();
+}
+</script>
+</body>
+</html>
