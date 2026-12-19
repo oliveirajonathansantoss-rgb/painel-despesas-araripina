@@ -1,0 +1,53 @@
+COLETOR DO PAINEL DE DESPESAS DE DORMENTES/PE
+=============================================
+
+O que ele faz
+-------------
+Uma vez por dia (7h13 e 13h13), este programa baixa as despesas de Dormentes na
+API de dados abertos do TCE-PE e publica o arquivo de dados no GitHub. O painel
+online lê esse arquivo:
+https://oliveirajonathansantoss-rgb.github.io/painel-despesas-araripina/dormentes/
+
+Ele precisa rodar num computador no Brasil (a API do TCE-PE só atende conexões
+do Brasil), ligado e com internet nesses horários.
+
+Instalação (uma vez só)
+-----------------------
+1. Copie esta pasta "coletor" para um lugar fixo do computador, por exemplo:
+   C:\Users\SEU-USUARIO\OneDrive\Área de Trabalho\JONATHAN - PESSOAL\coletor-dormentes
+   (Não deixe dentro da pasta Downloads nem dentro de um .zip.)
+
+2. Instale o Node.js (versão LTS) em https://nodejs.org, se ainda não tiver.
+
+3. Crie o token do GitHub (é como uma senha só para este programa):
+   a) Entre em https://github.com/settings/personal-access-tokens/new
+   b) Token name: coletor-dormentes
+   c) Expiration: escolha "Custom" e 1 ano (anote para renovar).
+   d) Repository access: "Only select repositories" e escolha painel-despesas-araripina
+   e) Permissions > Repository permissions > Contents: "Read and write"
+   f) Clique em "Generate token" e copie o código (começa com github_pat_...).
+
+4. Dê duplo clique em instalar.bat e cole o token quando pedir.
+   Ele faz a primeira coleta e agenda as próximas.
+
+Para conferir
+-------------
+- O arquivo coleta.log, nesta pasta, mostra cada coleta e qualquer erro.
+- Para coletar na hora: duplo clique em coletar.bat.
+- Para coletar outro ano: abra o Prompt de Comando nesta pasta e rode:
+  node coletar.mjs 2025
+
+Segurança
+---------
+- O token fica só no arquivo config.json deste computador. Nunca envie esse
+  arquivo nem o token para ninguém, nem no chat.
+- Se o token vencer ou vazar, apague-o no GitHub (mesma página do passo 3) e
+  rode instalar.bat de novo com um novo token.
+- O programa não publica nomes de pessoas físicas, e o CPF sai sempre mascarado.
+
+Para desinstalar
+----------------
+Abra o Prompt de Comando e rode:
+  schtasks /delete /tn "Painel Dormentes - coleta manha" /f
+  schtasks /delete /tn "Painel Dormentes - coleta tarde" /f
+Depois apague esta pasta.
