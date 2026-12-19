@@ -1396,6 +1396,7 @@ lerURL();
 aplicarTema(lsGet("pdd:tema", null) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 montarGraficos();
 programarAuto();
+montarControles();
 (async () => {
   if (!UGS.length) {
     $("prog").hidden = false;
